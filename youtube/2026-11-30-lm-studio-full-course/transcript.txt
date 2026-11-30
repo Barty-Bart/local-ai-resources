@@ -1,0 +1,643 @@
+Hello legends.
+In this video, I'm going to show you what is to this day one of my most favorite tools for running local AI models at home.
+This is called LM Studio and it's a free desktop app that you can download and run on your Mac and your Windows PC.
+It is again free to download, free to run, and you don't have to sign up for anything.
+So it's really a great tool.
+And especially if you're a beginner and you want to start running your first AI model on your computer today, this is a fantastic tool because it takes care of the three most difficult components of doing just that.
+So the first thing that it does for you is it lets you search and download models.
+And it actually tells you if the model is gonna fit or not fit on your own hardware.
+So there's like hundreds of models that you can download.
+I'm gonna mention a few of my favorite in this video.
+But after you've found one that you wanna download, it'll literally have a green box that says, yes, go ahead and download it.
+It's gonna fit on your device.
+Or if it's too big to work, it's just gonna have a red box saying it's not gonna fit and you can't download it.
+And this is probably one of the most common questions that I get from beginners trying to run local AI at home.
+They like drop comments and they give me their hardware or what computer they have and they ask which model would fit.
+And this feature literally solves that problem.
+So it's fantastic.
+So now let's say after you've found your model and you've downloaded it, the next thing LM Studio lets you do is have a conversation with that model.
+So let's look at a couple of examples here.
+So in this example, I actually downloaded a model that is Gemma 4 12B that has the ability to work with images because some models just work with text and some models can work with images as well.
+In this case, the conversation I have is I just dropped a picture of a cat and I asked the model to describe what it sees.
+So for certain models and directly inside LM Studio chat, you're able to have a conversation about an uploaded image, which could be a cat, it could be an invoice, could be a picture of your fridge.
+And you can say, hey, tell me what I can actually make with the ingredients that I have available.
+So it can read the image and it can reason against it as well.
+Now, the next kind of conversation you can have is you can drop in PDFs.
+So I've dropped in a sample invoice that I found online, and I've asked Gemma, the same model, to just reason against that invoice and just tell me the summary of information.
+And now to do this, we've actually had to use one of the LM Studio tools, which is called Chat with Files.
+It just basically bolts onto your conversation and it gives whatever model you have the ability to work with attachments like PDFs and documents.
+And then going off this principle of attaching tools to the conversation, we have our final example combo here where I gave my Gemma 4 model the ability to search the web using the Brave Search MCP.
+So I just wired it in as a tool as well into the background and now my agent can search the latest news from the internet.
+Now there are actually tons of different tools that you can connect up to your conversation to do all sorts of things like you can have your agent work with the files directly on your computer and it can manage your folders or it can read your invoices and sort them out in big batches and I'm going show you where to find a lot of these tools later in this video.
+But the third thing that LM Studio lets you do and I'd say this is when you're a beginner graduating to like intermediate level.
+It lets you take your model and do two different things Either share that model with different devices that you have on your network.
+So let's say I've got a Mac Studio at home.
+It's got lots and lots of memory.
+I can have a big model sitting over here.
+And then if I'm traveling, like I go to work or I go overseas, I can use my laptop, which might have less memory.
+And I can just tap into my model from home and still have that free and private conversation.
+So that's LM Link.
+And I actually use this quite a lot because I've got multiple devices and I've got big models sitting at home and I use them across all my devices.
+So this is actually a fantastic feature.
+And then the next feature is called model server.
+And this one I'll actually show us towards the end of the video, but using this feature, you can actually turn on something called a server, which basically turns your AI model into an engine that you can then copy this URL and then plug it into different tools like Claude Code, Hermes Agent.
+One of my favorite coding tools or just like agent harnesses is called pi.dev.
+And then you can use your AI model that you downloaded, and you can serve it into different applications.
+And again, this is when you start graduating from beginner to intermediate.
+But I want to show you all these things in this video, especially this part, so that you have a really clear direction as to like where you should be moving forward to, especially if you're a beginner, it a little bit confusing at the start, you don't really know what the next step is, here, you're going to have a really solid runway to follow for the next couple of months.
+So yeah, with these three features, downloading models, chatting with models, and then pushing models into different tools that you use, this is why I am so excited to be teaching you guys this today.
+Okay, let's get started.
+So the first thing we want to do is download LM Studio.
+Now there is a little bit of nuance here because if you just go to lmstudio.ai, you actually see a tool called LM Studio Bionic.
+And this is also a pretty interesting tool.
+This is essentially the equivalent of like a Claude Code.
+This Bionic tool is like a second version of the classic LM Studio, which is what we're gonna be covering today.
+And it gives your agent a bit more of a workspace around coding and doing work.
+Again, just like you have Claude co -work and you could work with files on your computer, then you have Claude code where you can like build apps and automations.
+This is LM Studio Bionic and I can cover that in a separate video.
+But really even with this tool, one of my most favorite tools is the classic version of LM Studio.
+So to get that version, we just have to go to this URL, do forward slash download and hit enter.
+And now we can see both versions.
+We have the new Bionic version.
+And then what I'm going to call is LM Studio Classic.
+So just go ahead and download the version for your computer.
+Again, this is free to use.
+You don't have to sign up for anything.
+If you did want to know what they do charge for, so you can go to pricing.
+And really what they charge for is the ability to use some of their self -hosted models.
+So they get open source models like Kimi, GLM, DeepSeek, and then they host them on their own servers.
+And then you can just pay them 20 bucks or 100 bucks a month and you can use their models through their tool.
+But I'm pretty sure this is only just through Bionic.
+For what we want to do, we're just going to be using this free version.
+So after you install and open up LM Studio, you're going see an interface like this.
+And really, this should be pretty familiar to you because a lot of the AI interfaces, like if you're using Claude Code or Codex, they all tend to look pretty similar.
+So on the left -hand side, we have our action panel with our features and our chats.
+In the center of the app, we have our conversations.
+And then on the right -hand side of the app, we also have another panel, which is like settings related to the conversation or settings related to models, depending on which one of these features we're actually using.
+But to dive in a little bit deeper, so once again, this is where we search and download models onto our computer.
+We have a library.
+So after we download one model or multiple models, they're gonna be available in our library.
+And then like we saw before, we have our chat where we can have conversations with images, PDFs, search the web, do all that really, really fun stuff.
+Now, just so we know, when you do download a model initially, it's not immediately available for you to have a conversation with.
+So what you have to do is go to this top panel here where it says, select the model to load.
+And then you select whatever model that you want to actually boot up into your if you have a mac it's unified memory or if you have a pc it's like your rtx graphics card it's your vram and then you basically wake it up from sleeping in your you know in your hard drive you wake it up you put it into your memory and now it's ready to have a conversation with and then you can just start a new chat with it and as we saw before we also have LM Link so taking the model that you downloaded and letting it be accessible by different computers that you have attached to your LM Studio account or model server.
+So just pushing it into different apps that you wanna use.
+Now over here, we have our chat panel.
+So every time you have a new conversation, a new session, everything's gonna live underneath this chat panel and you have the ability to add a folder and kind of group your sessions together.
+Now, unlike something like Claude Code, this doesn't actually have like shared memory between all your different chats.
+And then in terms of this panel, so let's say we just open up a conversation for this panel, this is like the action panel for in this case, the chat.
+So I can click on install integration.
+And this lets me install different MCPs.
+So I wanted to do give LM studio the ability to work with the files on my computer, this is where I'd be adding those as MCPs, and then giving them as tools to the AI models for when they want to have a conversation.
+Okay, and I think that's probably enough of the general UI, we'll We'll see a little bit more bits and bobs as we go through the actual tool.
+We'll see more of the UI elements there.
+But I think for now, this is actually pretty good.
+And the only thing I do want to speak about is the settings.
+So if we open up this cog, the main setting that I want you guys to adjust pretty much straight away is go to developer and make sure that your developer mode is turned on.
+If this is your first time using this tool, it's probably going to be turned off.
+And I'm pretty sure if it's turned off, you will not see model server.
+So if you didn't see this in your options before and you were scratching your head thinking, what's going on?
+That's why.
+So just turn on your developer mode.
+This should appear.
+Then you have the option to take your AI and plug it into different tools.
+Now, some other settings here, I would just leave everything as it is, especially if you're just getting started, but I do wanna speak about two different things.
+So we have runtime and we've got two different engines inside LM Studio.
+We have a GGUF engine, which is llama.cpp, and then an MLX engine, which is LM Studio MLX.
+So basically, this is two different formats of AI models that you can download and run.
+I made a beginner video.
+If you haven't seen that, I'm going to it in the first comment below.
+But it actually breaks down what a GGUF model is, what an MLX model is, what is llama.cpp, what is MLX, what is this engine concept that Bart is speaking about right now.
+So definitely go away and watch that.
+It's got a bunch of really good beginner information.
+So if this is confusing, it's going to your answers.
+But the main thing to keep in mind here is that you will regularly have to update the underlying engines inside LM Studio.
+And that is because as new AI models come out, sometimes they have updated architectures and then something like llama.cpp won't be able to run the, I don't know, latest DeepSeek model.
+So you might find that you download the new DeepSeek model in your LM Studio and you get like a big warning sign or a big like failed sign that says we're not able to run this yet.
+So in that case, you either have to come into here, check for updates manually, and then click the update to the engine.
+Or sometimes you might need to wait a couple of days before llama.cpp themselves actually update their engine.
+And then over here, you all your engines and frameworks and you can kind of pick and choose what you want to update and what you don't want to update.
+But again, if you're just getting started, you typically get like a little notification here saying, hey, there's an update available, update if you'd like to.
+You can just click download.
+And then over here, you'd see all your different updates.
+So your models that you're downloading, the engines that you're updating.
+So again, it's very, very intuitive.
+It just tells you what you need to do.
+And the final thing that I wanna show you is the hardware.
+So this is exactly how LM Studio is able to recommend models to you.
+When we see in a model search in just a bit, we have an option to just show us models that fit automatically on our device without us having to kind of sift through and figure out what is and what is not going to fit.
+And to do that, just make sure that you have this setting enabled.
+If it's turned off, it's not going to be able to read your device.
+You're basically saying don't read my hardware.
+But if it's turned on, you're going see all the different stats around the computer that you have.
+So in this case, I've got 128 gigs of RAM.
+So when LM Studio is searching up models for me, it's going to recommend whatever already fits on my device.
+Okay, and I think with that, we're actually covered the settings side of things as well.
+So now we're ready to search for and download our first model.
+And I've got a couple models that I want to basically recommend to you to download if you've never downloaded a model before.
+So let's go across to model search.
+So for model search, the things we want to be aware of, so I've got an Apple device, I've got an M5 Mac.
+So in my case, the better model for me to run is actually going to be MLX.
+And I can filter out all the stuff that is shown to me here by MLX specific models.
+This is going to be faster to actually run on my device.
+But if you don't have a Mac and you just go to Windows, you might just want to filter out by GGUF and then only show you stuff that can run on your hardware.
+But I'm going leave both of these enabled for now.
+And then the next thing you want to leave checked as well is just fits on my device.
+This is going to make everything much, much easier.
+So now when you're going to search up for your models, there's a couple of models that I'd recommend you go with.
+There is a community favorite model, which is actually showing here.
+It's the Qwen family of models.
+Qwen 3.8 is the latest version of this family.
+So we just search up Qwen.
+We can see here, this is the first result.
+And now we have our download options over here.
+So if we just pop open this window, we can see a bunch of different either GGUF or MLX versions of this model.
+And again, this is just the one model, Qwen 3.8, 27B, all throughout.
+But then you see these little things like Q4, Q6, 4 -bit, 6 -bit.
+And again, watch that beginner video that I've linked in the first comment below.
+It answers this stuff as well.
+What all this stuff means.
+But in general, by default, the best one to kind of go for is the 4 -bit version of a model.
+When the raw model is first released and it's available for download, it is an absolutely massive size.
+So then people do something called quantization, which basically that model and just shrinks it down into smaller sizes.
+When you shrink it, you do lose a little bit of the accuracy.
+The knowledge of the model in general is maintained, but it's like that specific accuracy.
+So when you're coding, sometimes it makes mistakes and then your app is broken.
+Or if you have really long conversations, then maybe your memory is a little bit hazy towards like the very beginning of the conversation.
+But in general, 4 -bit tends to be like a really good default.
+And another thing you want to be looking at also is the capabilities of that model.
+So we have, for example, vision.
+So not a lot of models actually do vision, by the way, a lot of them are just text based.
+So you can just like message them with text and say, Hey, how you doing?
+And they'll reply with text.
+But if you were to upload an image, they just would not be able to work with that.
+Then you have something called tool use.
+So tool use is ultra important as well, especially if you want to get this agent and plug it into different tools like Hermes agent.
+So example earlier in a video, I I showed you how in the conversation I could give it a brave search MCP, and it's able to search the web and then bring the results back into the conversation.
+That is a tool.
+So being able to use tools is a super massive plus when it comes to these models.
+And then reasoning is essentially thinking.
+So before it responds to you, it thinks to itself, it produces those tokens, but then you have your actual response.
+And that's like a pretty common of thing that you see in like chat gpt and Claude.
+They like think, think, think, and then they give you the final response, which typically makes the response better, more accurate.
+So in my case, I'm over here and I have a Qwen 4 -bit model that has vision and tool use.
+But let's say 16 gigs is just too big and I cannot fit it.
+And Qwen models are pretty big like this.
+Well, there's one other model, a family of models that I recommend also looking at.
+So we looked at Qwen.
+The next one I want to look at is actually called Gemma.
+So Gemma is by Google.
+This is their open weight models and they got a range of models as well.
+But the one that I want to be looking at, so that's going to be super, super small for us, is either going to be the Gemma 4 12B or there's one more model that I want to show you.
+So let's go into the download options and you can see here the 4 -bit, the Q4 version of this has a vision.
+It doesn't have tool use apparently, but I'm pretty sure it'll still be able to work with tools for us.
+And it's 7 gig Now, if haven't watched the other video that I linked below, when it comes to the model itself, this is just the weights of the model.
+This is the base amount of memory that you're going to need when you have your conversation on top.
+So you're like asking you to check the latest AI news when you're dropping in an image or a PDF, all that actually adds as additional chunk into the memory.
+And the rule of thumb there is a very, very high level, like whatever your model weights are.
+So like seven gigs here, you'll need like another 20 to 50 % on top of this to have a conversation.
+So instead of needing seven gigs, I need like 10 gigs all up.
+So it can actually have that combo as well.
+So that has to be in it.
+So you do have to consider that as well.
+So if you've got a very small device, then maybe this still won't fit.
+So one step down is actually the Gemma 4 E4B.
+Actually, the E2B is even smaller.
+E2B and E4B are like the small models that Google released that are meant to be fitting on like smartphones.
+So we go into our drop down menu, we can see the four bit of the E2B, for example, is 4.37 gig.
+So maybe that with some context for conversation will be like six or seven gigs.
+So then if you have like a eight gig RTX card, you should be able to run this model and have a nice conversation and still get vision, still get tool use and still have a lot of fun.
+Now, as an aside, I just kind of show you, kind of expand your horizons here.
+When it comes to running models on your computer, the best way to do it is in your unified memory on a Mac or inside your VRAM on like an RTX graphics card, because AI models are super, super dense.
+They require like lots and lots of calculations.
+And on that unified memory on the VRAM, that's how you can have a lot of those like computations going on at one time.
+And you have like really fast speeds and really fast conversations.
+There are other advanced techniques where you get a model, but you can like split it between your memory and your SSD and then you're able to run much bigger models.
+You could run like a 40 gig model on your eight gig VRAM and it's split between your VRAM and your SSD.
+That is gonna be slower and that is a bit more of like an advanced technique.
+If you do wanna learn more about that, let me know in the comments below and I can make a separate video about it.
+Now, one thing to note is that typically the E2B, this means it's got 2 billion parameters.
+So keep that number in mind.
+If I go to the Gemma 4 12B, this has got 12 billion parameters.
+We had the Qwen before had 27 billion parameters.
+So roughly, so anything around like 10 or less billion parameters means the model is not going to be super smart.
+And typically those models do fail once you try and do some kind of coding and some kind of tool use.
+So that is one of the downsides of like, you know, having a really small hardware.
+So I'd say the 12B is probably like the lowest that you wanna go if you do wanna have a bit of like an intelligent conversation.
+So in my case, let's say I wanted to get this model.
+I can see over here, yep, green lights, I'm good to go.
+So I would just go ahead and download by clicking this button.
+Now my home internet is absolutely shocking.
+In Australia, some of the internet plans in some areas is actually pretty slow.
+So I'm not gonna download this cause I actually have this model already downloaded on my Mac.
+So just going to be using my LM link to basically pull out that model and then go into the next component of this video which is having those chats and then giving our model those tools.
+So I'm just going to cancel this download, see you later, go back into our chat panel and let's load up our model.
+So now that our model is downloaded, it's going to be showing up over here.
+My local models that I have running on my actual computer but I'm going to be pulling them out of my remote LM Studio, which is basically tapping into a bunch of different models that I have.
+And a lot of these are on my Mac Studio at home.
+So the one that I'm gonna using is the Gemma 4 12B over here.
+And if I highlight, you can see it's running on my Mac Studio via LM Link.
+So now there's something that I wanna show you here.
+It's a cascading set of features that I wanna show you.
+So again, this model is currently sleeping in my hard drive, but if I click this, I'm basically waking it up and we see this bar load up.
+Now we can have a conversation with this model in just a couple of seconds.
+There we go.
+We can actually have our first conversation.
+But what I recommend you do, instead of just loading it up by default, because you're going to get some default settings applied to the model, which is an 8000 token context window.
+And context is just the size of the conversation that you're reserving in your computer.
+I'm just going to eject this, which is just going to take that model, push it back out of memory and put it back into storage.
+So saying, all right, go to sleep.
+And now I actually want us to enable this setting, which is manually choose the load parameters.
+So now if we go back to our Gemma 4 12B, which is here, and actually before I click this, I want you guys to look at this number.
+So currently it says 11.96.
+So it's 12 gigs if I want to load up my Gemma 4 12b model.
+But if I click this, now for some reason, the actual requirement is 14.19 gigs.
+So 14 gigs.
+It just showed that it was 12, but now it's 14.
+So why is it actually showing 14 here?
+Well, it's showing 14 because we've reserved two gigs, which is the equivalent of 8 ,000 tokens for our conversation.
+Now to try and explain this simply, a token is like a chunk of a word.
+And our conversation, by the way, is whenever you message your agent and you say, hey, how are you?
+And it replies to you.
+That back and forth is a it's part of the context.
+If you say, hey, use the brave search tool to find me the latest AI news and summarize it.
+Well, when it calls that tool, it inspects the results, it summarizes it, and it sends it back into the conversation.
+Those four steps also go into the context length.
+So when you're having conversations with agents, 8000 is actually quite low.
+But this is why we actually have this number saying 14, because the conversation is additional to the memory requirements for the model itself.
+So when you wake it up, you got to give it more, you to reserve more memory.
+And if we just look at this number over here, it's got 14 gigs.
+As we increase this slider and we got our context length goes to 24, goes to 50,000 tokens and all the way up to 262,000 tokens.
+This is actually the max limit of a conversation that this model allows.
+We can see we're gonna need 53 gigs reserved on our device.
+Now my Mac Studio is 512 gigs, so I get no warning for here because I can actually fit it onto my device.
+But if I had a 24 gig laptop, then I'm gonna get a warning that says, hey, you actually cannot run this.
+So let's just say we bring this back down to something like 16 gigs, and that's gonna be roughly like 20,000 tokens.
+Okay, so 20,700 tokens, which is, I'd say like a, you know, maybe 20,000, 30 tokens is like a nice minimum level to aim for.
+We can actually do a little bit of work and have a bit of a conversation.
+But I'm going to show you yet another settings trick to actually bring this number down.
+Because again, this is the most important number.
+If you've got 16 gig device, and you're like, oh, I need to have like, I want to have a bit more of a conversation.
+How do you bring this number down?
+Well, to do that, let's go across to some even more advanced settings.
+And this opens up something at the very, very bottom called KV Cache.
+So we have the KV Cache over here.
+So what we have here is actually another opportunity to try and save some of this size.
+So if we enable this and it says experimental, we see two new settings over here.
+And these settings have F16.
+So like I mentioned to you before, when a model first comes out, it's massive size.
+And people usually chunk them down to make them smaller.
+So like actual smaller file itself means smaller memory consumption.
+So if we go from F16 to Q8, maybe even to Q4, which just means that the actual conversation history itself, the way that it's saved is in smaller chunks.
+This means that our memory can also drop a little bit.
+So we're at 15 gigs, whereas before we were sitting at what was it 16.1.
+So 16 gigs down to 15, which is pretty good.
+You have a gig saving.
+And then if we have the V as well, and we bring that down to Q4, now we have 13.8.
+So I wouldn't go much lower than the Q4, because if you go too low here, then the accuracy of your memory, especially for longer conversations, is going to degrade a little bit.
+But as we can see, we from like 16 gigs to 13.8.
+So we have an additional 2.8 gigs of memory that we could possibly use for a conversation.
+So we go back up to here.
+Let's bring up that slider, bring it up.
+Let's still target 16 gigs.
+Where is it?
+Just around here.
+Now we actually have 73,000 tokens of conversation, which is like three times more from 20,000 to 70,000.
+That's actually incredible.
+So definitely give this a go if you are a little bit tight on memory.
+And now finally, now with our custom settings, we can load the model.
+And now we have much more of a conversation that we can have.
+Okay, so now that our model is ready, we can have our first conversation.
+So I'm gonna go to open new chat.
+And I'm just gonna start with something super simple.
+I'm gonna say, hi there, how are you?
+And hit enter.
+So now what we see when we have a response back from the agent is that we had some thinking tokens because we got reasoning, we have a reasoning model, reasoning enabled.
+So it thought about the request and then it generated its response over here.
+Now we also see some other really good metrics about the conversation.
+So we have 36.39 tokens per second.
+So this is the speed of generation of the response for us.
+Like I've got some really big models on my Mac Studio.
+And I find that if I get like 30 to 40 tokens generated per second, this is enough for me to do some good work.
+If you're using something like Claude Code or GPT Codex, those tokens per second might be like 100 plus tokens a second.
+So they seem really, really fast responses with local AI models, depending on what model you're running, how big it is, what kind of hardware you have, you can get anything from like five tokens a second to like 100 tokens a second plus.
+So if you get like 30 to 40, I think that's like a pretty decent amount of speed.
+And I'm actually very happy with it when I'm doing my work.
+If you're getting like five or 10 tokens per second, I mean, it's up to your patience level, but it still works.
+It's just gonna be a little bit slower.
+And then the next thing that we see then at the bottom is that we've currently used 249 tokens out of our 73,000 token or 74,000 token limit.
+So down here is a really good way for you keep track of how big the conversation is.
+So I'm going to keep us going and just note that we have vision enabled.
+So this Gemma model has vision.
+So I'm just going to find myself an image.
+I'm going to get a picture of a cat.
+Let me just bring it into here.
+I've just taken this from Google.
+It's a picture of a And I actually want to show you, this is going to be a little bit of a, it's going to seem like a pointless point to make here.
+But what I really like about AI models in general, and what I'm really thrilled about with local AI models is this picture of a cat, it like looks, it's got a very specific emotional state, right?
+So what I want to do is kind of like see what the model is going to say here.
+I'm to hey, does this cat look happy or angry?
+And I would say that it's neither.
+But let's actually see what kind of response we get.
+Hey, can you tell me if this cat is happy or angry?
+So this kind of request, in opinion, is like a two level request.
+So first, we're giving an image, and the model has to figure out how to process the image.
+And yes, likely it can because we got vision enabled.
+But then it has to reason against the image.
+It has to think, well, is the cat actually happy or angry?
+And if it's not, what is this emotional state that it looks like it's currently feeling?
+And I guess one of the reasons why I like this is because really the value of these models that you use, whether they're in a cloud or they're local on your device, is for them to be able to reason against things and make decisions for you about things.
+Model on a couple of these edge cases, like if it just replies back and says the cat's happy, well, that model, it's actually doesn't look happy at all.
+So it's kind of missing that reasoning ability.
+But if it's able to reason against it and say, actually, this cat looks like a little bit like curious or something, I would actually be a little bit more impressed with the model and maybe offload some more difficult tasks to it.
+So there's some like really simple tests that you can do.
+Maybe this is one of them for you, where We're going to test the reasoning ability of the model before you actually apply it to real work.
+And yeah, there we go.
+So based on the cat's body language in this photo, it leans more towards grumpy or stern, not necessarily happy or angry and the reasoning reason.
+So the eyes, the ears and the expression.
+So I actually really like that response.
+So this Gemma models in general, by the way, are very good.
+And the 12B is is a really good mixture of smart and capable while also being pretty small, as we can see here.
+So now the next thing I want to do is actually drop in a PDF and see how that responds.
+So in order for us to work with PDFs, I've already got this enabled here.
+But if I just remove that, we have to go across to our integrations button.
+And this is actually a default integration already.
+There's nothing to install here and was created by LM Studio.
+And these settings that we see here are also in this side panel that we see here.
+So JS Code Sandbox just means that our model can work with code and do some building for us.
+For this video, I want to be focusing on RAG V1.
+So RAG V1 gives us the ability to drop in something like a PDF.
+And then through LM Studio backend, it's It's able to extract the information from that PDF or the Word document, whatever you upload, and then give it into the context of your agent.
+And it's able to speak about that as well.
+So I'm just going to be uploading this invoice into the conversation.
+So it's just a generic invoice that I found on Google.
+We can see test business 123 somewhere street, we can see here, the total is $93.50.
+So let's remember that.
+And I'm going drop that invoice directly into the chat and say, Hey, can you please let me know what the total on this invoice is?
+And let's hit enter.
+And let's actually watch the context of here.
+So we can see 990 tokens out of 73,000.
+So this is actually going to shoot up while the agent is thinking and while the agent processes this invoice as well.
+Okay, in our case, I actually think the counter is a little bit broken for this conversation because it went down to 323.
+We've definitely had more context than this.
+But here we go.
+So we have our response back.
+So it's $93.50.
+And as we saw before $93.50.
+So in this case, like this is an example of this AI model is able to read an invoice for us.
+So like now you can start thinking about so they can start seeing the use case for like, oh, if it's able to work with files on my computer, can I just drop in 10 invoices, which might be PDFs, or there might be photos of a receipt that I took today at the cafe?
+And can it just like categorize and, you know, add them to different folders for me and kind of process them or help me process them as well.
+So in order for us to actually get our AI model to like to kind of go out and use different tools, well, it's very easy for us to actually just add new tools into LM Studio.
+So to do that, we need to click on this big plus install button under integrations.
+And this opens up a, well, this lets us open up the edit mcp.json.
+So this is just a settings configuration.
+You can just click OK for here.
+This is just a settings configuration for all different tools that we want to add.
+And right now it's empty.
+So like whenever you're inside Claude Code or Codex, whenever you see like little, I think it's called connectors in Claude Code, and you can add Figma, ClickUp, you know, whatever other tools that you find.
+That's technically plugged in via an MCP.
+But that kind of experience is a lot, you know, nicer and more polished where here you have to add it in yourself.
+So then you might be thinking, cool, like where do I actually find these MCP settings?
+And a really good place to find MCPs that you can plug into your LM Studio is actually on the GitHub page, Model Context Protocol, forward slash servers.
+And then you can just kind of scroll down and you see a list of different MCPs that you can add.
+So for example, we have something around a file system.
+So if you add this MCP into your LM Studio, it'll give it the ability to read the files on your computer, on your actual desktop.
+It'll be able to work with documents, create new documents, edit them, delete them if you're given the permissions as well.
+So that's a really good one to look into.
+You have memory, you have sequential thinking.
+So like improving the reasoning ability of your agent.
+But for us, I'm just going to be looking at Brave Search because I think one of the most important things is we want to give our AI models the ability to get the latest and most relevant information from online.
+So for that, we're going be using the Brave Search MCP.
+And actually, they've updated their MCP recently.
+So I'm going to click on the official server documentation.
+And again, we're just in another GitHub page.
+And I'm going scroll down all the way to where I find their MCP settings.
+So just going to keep going down.
+And eventually I land over here.
+And this is the settings that we add into that MCP.JSON back in LM Studio.
+And for us specifically, we want to be adding the NPX version.
+And again, when you go into different MCP settings from that previous GitHub repo, you'll click in, you'll find the exact same type of setting like this.
+And typically you'll find the NPX version.
+And then you want to take this and then paste it into LM studio.
+Now, the way that I do it is I don't actually paste it in myself.
+Because if there's like five different tools that I wanted to add like this, the file system sequential thinking, it gets a bit confusing for me to actually manage this.
+So I could just go across to my cloud account.
+And I say, Hey, can Can you add this MCP into my LM studio settings?
+And the way that LM studio is on your computer is that all of its settings are available to like Claude Code to use.
+So it doesn't have to do computer control, doesn't have to tell you copy and paste anything.
+It literally just edits it automatically for you.
+Now for this specific MCP, you do need an API key because you're using a, well, it's free to use this, but technically a paid service to be able to search the internet.
+And I actually use Brave Search for a lot of the agents that I build.
+They got a really good free tier.
+Like once you sign up, I think they give you like $5 of credit per month, which is like a thousand searches per month.
+And that's heaps.
+I actually use this whenever I spool up new Hermes agents or whatever I'm doing with local agents that I have.
+I use Brave Search.
+I'm not affiliated with these guys.
+I just think that it's super easy.
+They've got really generous free tier and it's like, yeah, easy to get started with.
+So to go through that demo with us, I've just gone across to my Brave Search dashboard to get an API key, but could just type in Brave Search in Google, sign up to an account, make it a free account, and then you get those credits and you're able to do a free web search.
+So once you're inside your Brave Search account, go across to your API keys.
+And we just wanna add a brand new API key.
+I'm gonna go YouTube -demo, add this, and then copy this key.
+And I'm just gonna use Claude Code for this.
+Hey, can you please add the Brave Search MCP to my mcp.json configuration inside LM Studio?
+And then you don't actually have to copy and paste that MCP configuration, by the way, because Claude Code is going to know exactly how to hook it up.
+But for completeness sake, I'm just going to copy it and give it to Claude.
+And I'll just paste it into here.
+Now I'm not going to paste my API key to Claude because I'm just going to put that in by myself and keep it super private.
+So I'm going to hit enter and we'll be able to see in just a couple of seconds how this MCP setting is changed to now have Brave Search as well.
+And there we go.
+We got our Brave Search MCP added and now we just need to pop in our API key.
+So I'm just going to copy this demo key one more time and plunk it right into here and then hit save and I'm going to go back into our main conversation and just go across to our tools and enable Brave Search MCP and ask, okay thank you for that, can you please also use the Brave Search MCP and find me the latest AI news from today and then summarize it in five bullet points and let's hit enter.
+Now when you add MCPs for the first time, you will typically get a permission request.
+I think that I've already automatically allowed my Brave Search MCP permission, so I might not get a pop -up here, but typically it'll pop up before it searches saying, do you allow this run, and do you wanna allow automatically future runs?
+So if you see that, you can decide if you wanna say yes or no.
+Okay, so in my case, as you can see, we've hit the Brave Search MCP, and if we just drop down here, you can see it's currently doing the search.
+So again, my requests were automatically approved and I didn't have to approve them, but you guys will if this is your first time.
+And there we go, we're doing some additional reasoning after we got the results back from the Brave Search MCP.
+So you can see all the different results over here.
+And there we go, here is our response.
+So in total, it took about four seconds here, then we hit the MCP, and then it took another 14 seconds.
+So just under 20 seconds, and we had our AI news summary, which is pretty cool.
+And if you did want to explore exactly what was searched, you can see the main request that it sent out.
+So news today, and then a bunch of different results.
+So you know, result one, result two, three, four.
+And if you do want to look in, you can actually see the URLs of whatever was used.
+And in this case, it was the US and world news headlines from one hour ago.
+So it's relevant news as well.
+So now at this stage, you guys know how to add tools into your LM studio.
+So you can give your agent basically more hands and feet to do things.
+You know which repo to look at.
+And you also know that you can use Claude to kind of make those settings adjustments for you.
+Makes it super easy.
+Actually, before I do move on to the last bit of this video for LM Link and model server, I do wanna speak a little bit more about Brave Search because my preference when I'm running local AI at home is I want it to be free and I want it to be private.
+Technically the search, this like this actual search component is not private because it's going through brave search servers.
+So if you did want a fully private solution and also like a fully, fully free solution for unlimited searches, there are two really cool GitHub repos that I'm going to show you that you can also get your Claude to install and then plug into your LM studio.
+Now just note that when you do install these additional services, they're running on your own computer.
+So it is free and it is private, but it does use if you have like a Mac, it does use part of your memory to run.
+So it does basically mean instead of having 16 gigs free, you might have 14 gigs free because now you have this locally hosted web search.
+So it does, there is a bit of a tricky game to play with models and services that you have all of it running locally.
+So the first one that I want to show you is something called SearXNG.
+So this repo is absolutely fantastic.
+This gives you the ability to do like Google search, so to speak.
+But this is like when you do Google search, you type something into Google, and you get some like search results back and you're able to kind of drill into them as well.
+So SearXNG is really good for this part of web search.
+But there is also a different kind of like web search or like interacting with websites online.
+And for that, you want to use something called Firecrawl.
+So Firecrawl, another free repo that you can run locally, this is what you would send to a web page if you want to extract the information on the page.
+So let's say you want to do like, find me all the phone numbers of all the mechanics in my area, then Firecrawl, be able to crawl their actual websites, pull out their emails and their contact information, like the phone number, and then return it back to you inside LM studio.
+So then really, what you would be doing is having a SearXNG for like Google search, and then Firecrawl for like, crawling pages, so to speak.
+And again, you can run both of these, Claude can help you set it up on your own computer, and then you can wire it up into your LM studio and then you have free local web search and web scraping as well.
+So there definitely is a lot for you guys to play with.
+Those two providers are also some of my favorite providers, SearXNG and Firecrawl.
+And I actually use them in agents that I run as well.
+So really, really good recommendation there, I think.
+The last two things I want to cover off and probably a little bit quickly because are going to be LM Link.
+So for LM Link, this is the only service that you have to sign up to.
+And technically, not necessarily sign up to, you just have to sign into LM studio.
+Because how this works is you have multiple devices, let's say I've got my Mac studio here, I my Apple laptop, I got a Mac mini, and I download and I run LM studio on all those devices.
+And then I sign into all those devices, and then they're signed into the exact same account.
+And from there, I'm able to basically use the AIs between them.
+The reason you have to sign up is that the layer below the AI, how it actually shares it between your computers, I'm pretty sure it hasn't changed, but it runs on something called Tailscale.
+And Tailscale, by the way, is another one of my favorite apps.
+Sorry, I'm just kind of sharing everything here.
+I've got Tailscale on all my devices.
+Tailscale is how I do like private communication and file transfer between all my devices.
+So I might be like on my laptop and I wanna speak to an agent on my Mac Studio and I'll just use it via Tailscale and it's completely private, no one else can access it.
+Or if my agent on my Mac Studio creates like a webpage for me to view and to keep it private only to me, I can only access it because it's like a Tailscale URL.
+So it's a really good way to do a share information privately between your computers.
+And you technically have to sign in to to be able to relate all your accounts into one main account.
+So again, you don't have to pay for this.
+You just have to sign into LM Studio on the same account across all your devices.
+And then as you can see here, I've a bunch of different computers and I'm also sharing it.
+And it doesn't matter where I am, I'm able to use the AI from any of these different computers.
+So this process is really, really quick.
+And yeah, if you have multiple devices, it works.
+Another interesting concept that you can have here is let's say you have a Hermes agent and you don't have a separate Mac mini or another device, but you have it running in the cloud, like you have a VPS, like some kind of server somewhere, you can technically also install LM studio on that server.
+And then you can push your AI from your home device into the server privately, and then power your AI agents there as well.
+So there's actually a couple really cool things that you can do.
+If you want to learn more about like my setup and how I run multiple devices and other tools that I use, please comment below.
+But this is definitely something you should consider if you have more than one device.
+And now for our final stage of this video, model server.
+So this this is one of my most used features for LM Studio.
+And actually, this is a pretty common feature in general.
+I also run oMLX.
+It's like another tool for running AI models.
+It's not as easy as this.
+It is a little bit more confusing, I'd say to like run and get started with.
+But there's a portion of models that I actually run through that service and the same concept.
+I've got it running on my studio and then I privately share it with different devices that I've got.
+So in this case, again, we have to be developer mode turned on.
+So just to show you again, settings, developer mode, and make sure it's turned on.
+Then we can see model server.
+We turn on the server.
+So the server essentially just opens up a door into LM studio.
+And this is the address of that door, just like a street address.
+And we take this URL and then we put it into different tools that we use.
+So if you've ever set up like a Hermes agent or an OpenClaw, it'll have like an option for using your own API.
+So it'll have the option for letting you use your own AI model.
+And in this case, you would just plug this URL into there.
+Now there is an underlying framework for how you can take a model from this tool and then plug it into a different tool.
+And they both speak the same language because like different apps have different settings and configurations.
+So the most common way that you actually share your URL and then share your model with a different tool is to use an OpenAI compatible endpoint.
+So this is one of the most default ways that pretty much every tool shares this specific compatible endpoint.
+And all you need to do is just at the end of this URL, you have to add a forward slash v1.
+And then under the hood LM studio, make sure that your requests are properly formatted for the tool because it's expecting this specific format of API call.
+If that's a little bit confusing for you understand, don't worry about it.
+I'm going show you basically how to connect it up to a different tool.
+And the tool that I want to show you today, I know I've been speaking about like Hermes agent and OpenClaw, but really another favorite tool of mine for local AI at home is something called pi.dev.
+This is an agent harness.
+And this is where I want to bring up the idea of having a model and the hardest.
+So the Gemma model that we have is literally an AI model, and then LM Studio is something called a harness.
+A harness is what holds all those additional features and abilities like the web search, the file system MCP.
+Basically any hands and feet tools that we give to our AI model live inside the harness, and then the model just goes into the harness and kind of like bolts on like Tony Stark in that kind of super suit, and it has the ability to do more things.
+So by default model just does images and text.
+It actually come out of the box with the ability to search the web.
+That's all built from the harness.
+So now learning that I had when I first started running local AI at home was, all right, I want to plug my small AI model into something like Hermes Agent or in something like Claude Code.
+And what I found was when I was running in those systems, because they're really big and really powerful, they got a lot of different options and features for the AI model to use.
+They're also really heavy and really dense on the model and some of the models that I have running at home, it's just like super, super slow.
+So like I mentioned to you before, when you're running AI, like locally, the speed is a lot slower than in the cloud.
+When you're running like Claude Code, it's like so fast, but local, especially with small hardware tends to be a lot slower.
+So then my solution to this is to run something called Pi Agent.
+Now, if you've heard of OpenClaw, OpenClaw is actually built on Pi Agent.
+Pi Agent is a very small, very light harness that works tremendously well with local models, even small ones, because it doesn't actually bloat them with things that they don't need.
+And the interesting thing is with Pi, you're able to ask it to like bolt onto itself.
+And you can say, hey, install the Brave Search MCP.
+Hey, add yourself a new skill.
+So next time we do this process, you can do it automatically.
+It's very easy for it to just improve itself.
+Now, I'm going to keep things super simple for this final bit of the video.
+But if you do want to see a deeper walkthrough into this tool, I actually use Pi as my main harness for local AI models.
+I download through LM Studio, I plug it into Pi, and then I do other work inside Pi.
+So then the process here is that you open up a coding tool and I've got VS Code Open.
+Maybe you would have of Cursor.
+Essentially, this is just another tool.
+Again, it's free and it gives you the ability to run in the terminal.
+This is maybe getting a little bit too technical for this beginner video, but I just want to just show you how this process works.
+I've got Pi already installed inside this workspace called LM Studio Test.
+And to engage it and turn it on, all I'm going to do is just type in PI, so Pi, and hit Enter.
+And now it's just going to start Pi as a harness, basically turn it on.
+And now I can technically use it, but I do not have a model plugged into here.
+So I want to figure out how I can get my LM Studio and my Gemma model to plug into Pi, so then I can actually use Pi.
+So to do that I'm just going to go to my configuration settings over here and go across to models.json and you might see now this is very similar to like the mcp .json that we had inside LM studio they all have very similar settings files but over here what I need to do is add my base url so that is literally this url over here and at the end of it don't forget I need to do the forward slash v1 to make it open ai compatible so I'm going to come back into here, backspace this, paste in the raw URL, do forward slash V1.
+And now this can actually communicate across to LM Studio.
+And the next thing I need to do is list the model that I wanna use.
+And in my case, I've already got loaded up my Gemma 4 12B.
+And again, this is coming from my Mac Studio, but as long as I've got my LM Studio open and it's being served like in general from this tool, I can actually still use it from my LM Studio inside Pi without any complex setup.
+So I've just copied this URL and I'm going paste it into here.
+So just backspace that, paste this in, and I'm going go, and I'm just going to save this file.
+Let's bring up this panel.
+And kind of similar, if you've used Claude code inside the terminal before, or even in the desktop app, I'm just going to go forward slash model.
+And I have my model selector.
+And as we can see here, my Gemma model is now showing up and I can just hit enter.
+And you're going see on the bottom here it's gonna get it's going to be set over here as well.
+So I'm just going to go enter.
+And now you can see Gemma 4.
+And we're using Gemma 4.
+And if I say, hi, there, how are you?
+Hit enter.
+And we can wait a couple of seconds.
+And we'll start getting our response.
+And the interesting thing here is that like the reason it's so fast is because this is like a bare bones install.
+If I wanted Brave Search on top of here, I just ask Gemma inside Pi to install Brave Search to install all my other stuff.
+So the reason that I also like Pi is because you like start with super light, super small and only build on things that you need, only add permissions and settings that you need.
+So it's really easy to regulate this as you grow.
+And to show you how this looks inside LM Studio, hey, can you generate me a 100 word story about a cat walking on a beach?
+So let's send this across.
+And now back inside LM Studio, you see that it's already working.
+So it's generating those tokens.
+And I think right now it's just generating some like thinking tokens.
+Actually, it's already finished.
+Okay.
+So it generated those thinking tokens and a story already by the time that I showed you.
+So super, super quick.
+So anyway, I just wanted to show you this.
+So I know that I just showed you a couple of different tools.
+I showed you Pi.
+I showed you this interface, which is VS Code.
+But again, I did this so that you have the next steps already planned for if you're a beginner and you start in LM Studio, you know exactly where to go next.
+Once again, when I first got into local AI, I'm like, oh, I'm going to replace my Claude code.
+And then I really quickly realized it was like slow.
+I wasn't able to use all the features in Claude code because a lot of them I just made for super powerful models like Opus.
+So I was little bit disappointed.
+But then finally, I was able to, you know, keep moving forward.
+And found Pi and it was a fantastic tool.
+So I just want to give you the next few steps so you don't get confused and so you know where to work towards so you can save yourself some time and some headache as well.
+And with that, that brings us to the end of the video.
+Hope you guys really enjoyed this video.
+I to kind of go a little bit slower and show a lot more nuance and do like a lot of, you know, sidesteps and tell you about experiences or tips or other tools that I'm using.
+If you like me going into this much depth, please comment below because my default is like keep things short and sweet.
+But I know that if I was a beginner, there's like a lot of things going on and just knowing like, oh, there's this thing as well or oh, that's another cool tool I should think about.
+It just expands your horizons because sometimes you just don't know what you don't know.
+Then if you're just told about it, you might not use it, but it would just be helpful because it just helps your trajectory with running local AI at home.
+So to recap, we found LM Studio.
+It's a totally free tool to use.
+And we're able to download and run local AI models.
+We're able to chat with them.
+We can give them tools like web search.
+We're able to work with images and PDFs.
+And then we're able to take those models, share them with different tools and share with different computers that we have and also plug them into different tools that we have so we can power more work in different places.
+Thank you again for watching the video and if you've watched this far, I'd appreciate if you could like and if you could subscribe as well.
+All right, thanks guys and I'll see you in the one.

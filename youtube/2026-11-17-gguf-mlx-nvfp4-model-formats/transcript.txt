@@ -1,0 +1,157 @@
+If you are new to running local AI at home, you probably had this happen to you before.
+You find a model that you want to try, so you go across the hugging face to download it.
+You search the model's name, you open up the page, and then to your surprise, you don't just find one model there.
+You actually find lots of different versions of the same model.
+There's a GGUF, there's an MLX, there's an NVFP4, and every one of those also comes in different sizes, like Q4_K_M, Q8, or Q2XL.
+And you're kind of just sitting there looking at the screen thinking, which one of these am I supposed to pick?
+And that's exactly the right question to be asking, because depending on your machine and how you want to run it, if you choose the wrong one, it's either not going to load at all, it'll be really slow, or it's going to eat up all of your available memory.
+So in this video, I'm going to help you understand all the common names that you'll see on Hugging Face, so that you know exactly which version to download for your own machine.
+And then towards the end of the video, I'm also going to show you the different apps that you can use to run these models, because some apps only work with certain versions of models?
+Okay, let's get into it.
+So let's first start by trying to understand why there are so many versions of the same model in the first place.
+Well, Hugging Face is the main place where AI models are shared.
+When a company like Qwen or Google or DeepSeek releases an open model, they typically upload the full version to Hugging Face.
+Then a bunch of other people in the community come along, take that full version, and then convert it into different sizes and different formats so that it can be run on different machines and in different apps.
+Think of it like a movie.
+It's the same film, whether it's the giant master copy, a Blu -ray, or a small file on your phone.
+But each one is a different size and it's made for a different player.
+So every version that you're seeing on that page is actually answering three different questions.
+First, how much has it been shrunk?
+Second, what recipe was used to shrink it?
+And then third, what format is it in?
+Because this actually decides which app can run it.
+So let's break down those three pieces one at a time.
+Okay, so piece one, which is the size or the quantization.
+An AI model is made up of billions of numbers called parameters.
+When a company uploads the full version, those numbers are stored at full precision, which is usually something called FP16.
+That means that each number is stored using exactly 16 bits, which keeps it very exact, kind of like writing a number out with lots of decimal places.
+But the problem is that this actually makes the file size super big.
+A 27 billion parameter model at full precision is about 54 gigabytes.
+So people shrink it down and that's what's called quantization.
+They take each number from 16 bits down to something like 4 bits.
+It's a bit like rounding off every number.
+Each one gets a little less exact, but the whole model gets about 75 % smaller.
+That 55 gigabyte model now becomes something like 15 gigs.
+And then suddenly it fits on a normal computer.
+And because you're only rounding the number, the model still works.
+It's just a little less sharp.
+And that 4 bits, most people cannot really tell the difference.
+And that's what these Q numbers mean on the download page.
+Q8 is shrunk to about 8 bits, so it's half the original size, and almost exactly the same quality.
+Q6 is a little bit smaller.
+Q4 is the sweet spot that most people use, about a quarter of the size with only a small drop in quality.
+And then Q3 or Q2 are tiny, but you're going to start to notice the model getting a little bit dumber.
+Now, they're all the same model, just rounded off by different amounts.
+So the rule of thumb here is start with Q4, go up to Q6 or Q8 if you've got spare memory, if you find the model isn't fully performing, and then only go down to Q3 or Q2 if it actually won't fit any other way and you truly want to test this model out.
+And like always, make sure you leave a few gigs free for the actual conversation itself.
+For example, on my 16 gig Mac mini, I might only have like 12 gigs that I can play with.
+So I'm going to be looking for an eight gig model and then four gigs for the conversation.
+Now moving on to the next piece, which is the letters after those numbers.
+And this is a little bit confusing.
+So why does it say Q4_K_M or Q2_K_XL or IQ3_XXS?
+Instead of just saying Q4, Q2, or Q3.
+Well, those extra letters are just the recipe that was used to shrink the model.
+Not every number in the model is equally important.
+Some matter a lot more than others.
+So the smarter recipes try and keep those important numbers a bit more exact and then try and shrink the less important numbers a bit more.
+The K means that it uses this smarter method and it's what most people try and use today.
+The letter at the end is the size within that level.
+S is small, M is medium, L is large, XL is extra large.
+So Q4_K_M is a medium sized Q4 and Q4_K_L keeps a few more numbers exact so it's slightly bigger and slightly better.
+And names that start with IQ use another method that holds up a little bit better when you shrink a model really far, which is why you'll mostly see IQ on the tiny sizes like IQ2 or IQ3.
+And on the Apple Mac side of things, we'll also see something similar like oQ4 or oQ2.5.
+That's the MLX version of that same idea, which is made by the oMLX app, which we'll get to a little bit later in this video.
+And for these models, if they have an E at the end, like oQ4e, just like before, we took a little bit of extra care to keep the important numbers more accurate.
+Now you'll also see uploaders put their own name on the models.
+For example, Unsloth, which is one of the most popular uploaders and who make fantastic models, by the way.
+So if you can try them out, definitely try one of their models.
+But the Unsloth files often have UD in the name, which just stands for their own dynamic recipe that decides layer by layer how much to shrink.
+Bartowski and MLX community are two other names that you see a lot.
+Now you don't need to memorize any of this, by the way.
+The practical takeaway is that once you find the right model size and right model quantization, for example, Q4, you'll start preferring the M or the L version because it's going to be a safer pick.
+And then over time, you also start to realize that a well known uploader like Unsloth is a safer choice to download a model from versus a random account.
+Because really, anyone can create an account on Hugging Face and start releasing different versions of models.
+And then sometimes those versions don't really work that well.
+And now finally, we have piece three, which is the format.
+And this is the one that decides whether the model is going to even open on your own device.
+A format is the way that a model is packed into a file and every app can only open a certain format.
+A GGUF engine can't run an MLX model and an MLX engine can't run a GGUF model.
+So why are there even different formats at all?
+Well, because different companies make different chips and each one wants models packed in a way that runs best on their hardware.
+For example, GGUF was the original format that most people used at home.
+It was made for a free engine called llama.cpp and it runs on almost anything.
+Windows, Mac, Linux, Nvidia cards, AMD cards, and even computers with no graphics card.
+And it can also split a model between your graphics card and your normal memory.
+So if a model is a little bit too big to fit on your graphics card, it'll still run, but it'll just be a little bit slower.
+And that's why it's the safe default.
+And then we had Apple's chips get really good at AI as well.
+So Apple made its own format called MLX.
+And MLX is built to run as fast as possible on Apple Silicon.
+So M1 and newer.
+Now it only works on those Macs.
+So with the M chip, but on a Mac, it's often faster than the GGUF version.
+And instead of Q4 or Q8, MLX files usually just say 4 -bit or 8 -bit, which means the exact same thing.
+And then NVIDIA, who make the chips in most AI graphics cards, came out with NVFP4.
+It's a slightly different kind of format.
+It's Nvidia's own way of storing each number in four bits and their newest chips like the RTX 50 series and the new Spark machines can run it directly which makes it noticeably faster on those devices.
+It's about the same size as a Q4 so it doesn't save memory it actually just saves you time and sometimes you'll even see NVFP4 inside a GGUF file name but on older Nvidia graphics cards there's no speed boost and on a Mac it doesn't really run in llama.cpp at all.
+So if you've bought one of NVIDIA's newest machines, look for the NVFP4.
+But if you don't have one of their newest machines, then you can just ignore this.
+So there's also a couple of different names on Hugging Face that I want to cover off very quickly.
+We have Safe Tensors, which is the original full precision upload, the master copy that everything else is made from.
+Safe Tensors is huge and it's mostly made for servers, so don't download this by accident.
+There's also GPTQ and AWQ, which are shrunk versions made for big graphics card servers that serve lots of people at once using a tool called vLLM.
+At home for your use, a GGUF does the same job and it's a lot simpler.
+FP8 is an 8 -bit version used mostly on servers.
+EXL2 and EXL3 are formats for a tool called ExLlama, which is very fast if you have one NVIDIA card and the whole model fits onto it.
+ONNX and OpenVINO are made for running across different chips, especially Intel's new AI laptops.
+For most people at home, it still comes down to GGUF, MLX, or NVFP4.
+So now that we understand the size, the recipe, and the format of models, the last piece is the app that we choose to run it in.
+And this is actually where format really matters.
+LM Studio is the easiest place to start.
+It's free and it's super easy to use.
+It's got a search bar for models and a label next to every file telling you whether it's going to fit on your machine.
+It can run both GGUF and MLX, so it's going to work on a Mac and a PC.
+Now an interesting thing to note is that a lot of these apps are actually plugged into the Hugging Face catalog for searching and downloading models.
+For example, LM Studio doesn't have its own model catalog.
+So whenever you're searching in the sidebar, you're actually searching directly from Hugging Face.
+Next we have Ollama and this is a simple app that can run quietly in the background of your computer.
+You just type one command and the model runs and then lots of other AI apps can connect to it automatically.
+It mainly runs GGUF but it does have MLX support on Macs in preview mode.
+Next, we have oMLX, and this is built specifically for running MLX models on a Mac all day.
+And it's exactly what I use on my Mac Studio for when I run my own AI assistants.
+There's also llama-server, and this is the raw engine that LM Studio and O Llama are built on top of.
+It has no buttons, but it's usually the first to support brand new models and formats.
+This is actually an interesting point to make because whenever a new model comes out, sometimes it's not supported by the current engine.
+For example, if you're using LM Studio and then a new DeepSeek model comes out today, you might need to wait a day or two until the underlying engine is updated and can actually run that model.
+Up until then, even if you download the model, you're going to get an error saying that it's not able to run.
+Now, every one of these apps can also act as a server, which means that your other apps, like a coding editor or an AI agent, can talk directly to your local model the same way that they would talk to ChatGPT or Claude, except with the local models, nothing leaves your computer.
+All right, so now that we've broken down the models and the apps, let's just try and pick the right setup for your hardware.
+If you have an Apple Silicon Mac, make sure you download the MLX version and just try and run it inside something like LM Studio.
+Well, my recent personal favorite has been oMLX.
+If you're on Windows with an Nvidia graphics card, download the GGUF and then run it inside LM Studio or Ollama.
+However, if you do have one of the new RTX 50 series graphics cards or a Spark device, look for the NVFP4 because that's going to give you extra speed.
+And finally, if you have an Intel laptop or an AMD graphics card, the GGUF in LM Studio is the easy option.
+And whatever you're on, always try and start with the Q4.
+The K or the M is a really good starting point and make sure you leave a few gigs free for the conversation.
+Now before I end the video, I just want to cover off a couple of mistakes that I see people make sometimes.
+The first one is don't download the Safetensors files by accident.
+This is the full -size version of the model and most of the apps that you run at home will not be able to open them.
+Next, don't just try and pick the biggest file that fits on your hardware, because with no memory left over for the conversation, the model's gonna get super slow and forget things.
+Next, don't assume that a brand new model works on a day that it drops.
+Sometimes you have to update the app first, so if it doesn't load, update your app.
+And if it doesn't load after you update your app, just wait a couple of days for the underlying engine providers to update their systems as well.
+For example, when I first started running DeepSeek V4 Flash, on day one, my oMLX engine wasn't able to run it, but once the team pushed through the update, I was then able to run DeepSeek.
+Now, another interesting nuance is that for some of these popular models, the providers will optimize their engines even further.
+So after about one or two weeks of updates, I actually had faster pre -fill and decode speeds.
+And then finally, stick to well -known uploaders because you're going to be running that file on your machine and you might not want to download a package or run a file from someone that you don't actually trust.
+All right.
+And that brings us to the end of the video.
+So we learned about what the queue number is and how it means the model was shrunk down or quantized.
+We learned that the letters after the Q are the recipe, where we try and retain the smart parts of the model as we shrink it down.
+We learned about the most popular formats like GGUF, MLX, or NVFP4, and how these are optimized for different types of hardware.
+And then we spoke about a few different app options to actually run some of these models.
+And then we settled on a happy default of starting with a Q4_K_M, picking the format that matches our machine, and then starting with something like LM Studio.
+All right, guys, thank you very much for watching this video.
+If you want to see more local AI content, make sure to subscribe below.
+All right, thanks, and I'll see you in the next one.

@@ -1,0 +1,307 @@
+So it took me about six months to properly understand how to run local AI models on my own computer.
+And in this video, I'm going to put everything that I learned into one place.
+Now, running AI locally means that you actually download an entire AI model onto your computer.
+And then from there on, it actually runs right on your desk.
+It's free to use once you've downloaded it.
+It works without the internet.
+And nothing that you type ever leaves your machine.
+So you completely own this model.
+But a model that runs on your computer won't be as smart as the newest ChatGPT or Claude.
+And how close you get to that level of smartness really depends a lot on the computer and the hardware that you have.
+So we're going be to breaking down this video into two different parts.
+In the first part of the video, we're going be to looking at what's actually inside that file, the model that you download, how much memory it needs, and how people actually shrink big models down so they fit on smaller devices.
+And in the second part of the video, we're going pick to a model, so a file that actually suits your own computer.
+We'll be choosing an app to actually run it, and we'll give the model tools like web search.
+So you'll be able to actually do the entire thing yourself from your own computer.
+Now, we're going be following to one model through the entire journey.
+For this video, I'm going be to picking Lama 3.1, which is an 8 billion parameter AI model from Meta.
+And then by the end of the video, you'll actually have that Lama model running on your own machine.
+So first, let's look at where an AI model actually runs.
+When you choose something like ChatGPT or Claude, the model actually runs on a computer in a data center, and your messages actually travel there and back over the internet.
+You cannot download those models because OpenAI Anthropic keep their models locked down and only available on their own servers.
+But plenty of other companies actually release their models for anyone to download.
+And those types of models are called open weight models.
+Now, the names that you'll see most are Qwen, DeepSeek, and Kimi, which are all coming from China.
+And then Llama from Meta and Gemma from Google.
+And OpenAI even has one, like a really old one from back in the day, which is called a GPT-OSS.
+Now, the best open weight models are actually getting really good now, but they're still maybe three to six months behind the best current closed models.
+And you can see that in the scores from Artificial Analysis, which is an independent group that tests AI models.
+The newest Claude and Gemini sit well above the strongest open weight models there.
+The best open weight models are also enormous, like Kimi K3.1 Pro, for example, is a download of about 1.56 terabytes.
+It's massive, which is bigger than the entire hard drive that people will have in their laptops.
+So, which models you run really come down to your computer, and to understand why, we need to look at what's inside one of those files.
+So, a model file is really just a huge set of numbers, and those numbers are all called weights.
+One of those numbers on its own doesn't really mean anything, but together they actually hold everything that that model has learned.
+So, the numbers come from training, which is just where a company shows the model a massive amount of text and it has a guess the next word.
+Every time that model guesses wrong, the numbers get nudged a tiny bit.
+And Meta says that Llama 3.1 was trained on about 15 trillion tokens.
+And a token is just a piece of text that's about three-quarters of a word.
+So, that is a humongous data set.
+Now, when you type a message, the app actually turns your word into numbers and runs them through all of those weights.
+And what comes out is just a guess at the very next token.
+Then it adds that token to the end of the text and then does the whole thing again.
+And that's exactly how a model writes a full answer, one small piece at a time.
+Now, when you see a model called 8B, the B stands for billion, so Llama 3.1 8B has 8 billion weights.
+The copy of Lama 3.1 8B that we'll download later with a free app called LM Studio, again, we'll get to that later in a video, is about a 4.9 gig file.
+So keep that number in mind.
+Now, once you've downloaded Llama 3.1 8B, the file just sits on your SSD, which is your computer's storage.
+And while it sits there, it isn't doing anything.
+And to use it, your computer has to load the whole file into memory, which is the fast working space that it uses for whatever is running right now.
+Loading usually takes somewhere between a few seconds or a minute.
+And it has to be in memory because writing each token means doing maths with nearly all of those 8 billion weights.
+And an SSD is just way too slow to keep feeding them.
+So on a PC with a graphics card, the model goes onto the card's own memory, which is called VRAM.
+And on a Mac, it goes onto the unified memory, which is the one pool of memory that the processor and the graphics chip share.
+Your computer also needs some of that memory for itself.
+So on a 16-gig Mac Mini that I tested in a few previous videos, the Mac operating system actually keeps about four gigs, which leaves 12 gigs available for the model and the conversation.
+And if the model doesn't fit into the memory that's left, it either runs really slow or it doesn't actually load at all.
+But the model isn't the only thing that needs room in memory.
+Memory also holds your conversation.
+So that's everything that you've typed, everything that the model has written back, and any documents that you've pasted, any tool call results, all that kind of stuff fits into the memory as well.
+Now, all of that together is called the context.
+And the bigger the context gets, the more memory it takes.
+For Llama 3.18b, every token of context takes about 128 kilobytes of memory.
+So a chat of 32,000 tokens, which is roughly 24,000 words, needs about 4 gigs on top of that for the model itself.
+Now every model has a limit on how much context it can hold.
+And the app that you run the model inside also sets its own limit, and that's often lower so that it saves memory on your device.
+In LM Studio, for example, which is the app that we'll be using later, you set that limit yourself when you load a model.
+And the bigger that you set it, the more memory that it takes.
+Once a chat goes past that limit, the app has to cut something, and it's usually the oldest part of the conversation.
+So the model forgets how the conversation started.
+So memory always has to hold two things, which are the weights and the context, and you need to leave room for both of them.
+Now, how well your computer runs a model comes down to two different numbers, which are how much memory it has and how fast that memory is.
+The amount of memory decides which model fits at all, and the speed matters because of how a model writes.
+Because for every single token, a model like Llama 3.1 8B has to read through pretty much the whole file in memory.
+You can think of weights like a crowd of people, and for every token, that whole crowd has to get across an entire city.
+So slow memory is like everyone walking, faster memory is like putting them all on a bus, and then the fastest memory is like a bullet train.
+And that speed is called memory bandwidth, and it's measured in gigabytes per second.
+The base Mac Mini with Apple's M6 chip costs about 900 bucks, and it comes with 16 gigs of memory and a bandwidth of 153 gigabytes per second.
+Our 4.9 gig Llama 3.1 8B model fits in that comfortably, but the big open weight models don't come close.
+And then there are the machines that people actually mainly buy for AI.
+The top Mac Studio, for example, with Apple's M5 Ultra chip goes all the way up to 512 gigs of memory at about 1200 gigabytes per second.
+But that 512 gig version starts at roughly $22,000.
+So my own Mac Studio is the M3 Ultra, it's the older version.
+It has 512 gigs of unified memory.
+And that's what lets me run pretty big models at home.
+Now, NVIDIA also makes a small box called a DGX Spark, which has 128 gigs of memory at 273 gigabytes per second.
+And it now costs about $7,000.
+And if you have a gaming PC, NVIDIA's RTX 5090 graphics card has 32 gigs of memory at about 1800 gigabytes per second.
+So it's lightning fast.
+So the gaming card actually has the fastest memory, but also the lowest amount of memory.
+While the Mac Studio and a DGX Spark give you a lot more memory, but at a lower speed.
+And that's the trade-off that you're always going to be making because the amount of memory decides which models you can run.
+How fast they will write.
+Now, speed is measured in tokens per second.
+And there are two speeds that you'll notice.
+The first is how fast the model reads your message and anything that you've pasted in.
+And the second speed is how fast it writes the answer back.
+Writing speed mostly comes down to memory bandwidth because of that trip that rip through the whole file for every token.
+So you can work out a rough top speed by dividing the bandwidth by the size of the model.
+Now on the 16 gig Mac Mini with Lama 3.18b, that's 153 divided by 4.9, which gives us roughly 31 tokens a second.
+And that is the theoretical ceiling, and the real speed comes in a bit under that.
+It also means that a file twice as big writes about half as fast on the same computer.
+Now, reading speed works differently because the model can read your whole message in one go.
+So that part depends more on how much computing power the chip has.
+The M6 chip has extra hardware for AI maths inside its graphics processor, which Apple calls neural accelerators.
+And Apple says that the M6 Mac Mini is up to 4.8 times faster than the M4 Mac Mini.
+And I've actually tested this and it's much faster at reading your message in LM Studio.
+And LM Studio is another free app for running models, and we'll use that a little bit later.
+And reading speed matters a lot because once you paste in a long document, the model has to read all of it before the first word of the answer even shows up.
+So the size of the model file comes straight from how many weights it has.
+Llama 3.18b has 8 billion weights.
+And in that file Meta released, each one is stored using 16 bits, which is two bytes.
+So that original file is about 16 gigs.
+Now, generally speaking, more weights means that the model can hold more of what it learns.
+So bigger models tend to be smarter, and especially at hard things like coding and reasoning.
+At the top end, Kimi K3.1 Pro has about 2.8 trillion weights.
+And that's the 1.56 terabyte download from earlier.
+And that one file is about three times the memory of the biggest Mac Studio that you can buy.
+So the Llama 3.1 8B file that Meta released is 16 gigs, but the copy that will download in LM Studio is actually about 4.9 gigs.
+And that's because it's been shrunk down.
+Shrinking a model is called quantization.
+Every weight is stored with a lot of detail.
+So one of them might be something like 0.4837261.
+And quantization keeps less of that detail.
+So instead of all those seven digits showing up, you just keep something closer to like 0.48.
+And you do that for all 8 billion weights, and the file gets a lot smaller.
+So the original file is called 16-bit, and the 4.9-gig copy is actually called 4-bit.
+And that's still the same model with the same 8 billion weights, just with less detail in each one.
+And the easiest way to picture this is: imagine you have a photo, you take a big, high-quality photo, and you save a compressed copy that's a fraction of the size.
+And side by side, the two look the same.
+And it's only when you zoom right in that you actually see the small copy has lost some of the finer details.
+A shrunk model works in the same way.
+So most of the time, it actually feels just as smart as the non-shrunk version, but the lost detail shows up in certain jobs.
+Study, eight-bit copies lost almost nothing, and four-bit copies lost a few percent on average.
+But the worst case in that study was a 4-bit copy of a bigger Llama model, which dropped about 59% on a test with very long documents.
+Now, another study gave 4-bit copies of small Llama models a set of hard maths problems, and they lost about 11% on average.
+And with code, one wrong character is actually enough to break the entire program.
+So small mistakes actually cost a lot more there.
+Even so, 4-bit is a good place to start because it's the size that fits on most computers, and it holds up well for everyday chat.
+LM Studio says something similar in its own guide, which is to pick a 4-bit option or higher if your computer can actually handle that.
+And if you've got memory to spare, you can actually go a little bit higher because the 8-bit copy of LLMA 3.1 8B is about 8.5 gigs, and it keeps more of that detail.
+And that actually brings us to why small models sometimes get confused and go around in circles.
+So, a small model has far fewer weights to work with, so it knows less and actually has less room for mistakes.
+And shrinking it takes away a bit more load.
+And you see it most when the model has to do several steps in a row, like searching the web, reading a result, and then deciding what to do next.
+When a step fails, a big model usually notices and tries something different, but a small model often just tries the exact same thing again and again.
+And one study measured this on tasks where one of the steps, like a web search, came back with an error.
+B, Qwen3 8B, which is about the same size as our Llama model, went on to finish only about 20% of those tasks.
+Claude Sonnet 4 finished more than half of them.
+And I've watched this happen on a 16-gig Mac Mini, where the model kept running the exact same web search over and over until the chat broke.
+And this is on one of my own real tests.
+And once a long task runs past the context limit, the model forgets the steps that it already did, so it can keep repeating them without actually knowing.
+So small local models are useful, but they're a lot less forgiving, and that's worth knowing before you actually give one a long job.
+And that's everything about the model itself.
+So now we can actually start choosing things.
+The first choice that you'll see when you download a model is the file format.
+The two that you'll see most are GGUF and MLX.
+GGUF is a format used by a program called Lama CPP, and it runs on almost anything.
+So that's Windows and Linux PCs, NVIDIA and AMD Graphics Card, and Macs as well.
+MLX is Apple's own software for running AI on its own chips, and MLX files are made for it.
+So in apps like LM Studio, MLX files only run on Macs with Apple Silicon, which means the M series chips.
+For Llama 3.1 8B, the 4-bit GGUF file is 4.9 gigs, and the 4-bit MLX version is a little bit smaller at about 4.5 gigs.
+Now you also see labels like Q4_K_M on GGUF files, and the Q4 part just means that the model has been shrunk to about 4 bits per weight.
+So if you're on a Windows or a Linux PC, pick the GGUF file and if you're on a Mac with an M series chip, my pick is the MLX version because MLX is built for Apple's chips.
+And if there's no MLX version of the model that you want, the GGUF file will run on Mac as well.
+And LM Studio shows you both versions side by side.
+So you can just pick the one that matches your computer.
+Now the file is only the weights.
+So you also need a program that does the maths with them.
+And that program is called an engine.
+The engine for GGUF files is llama.cpp, which is free and open source.
+And the engine for MLX files is MLX itself, which comes from Apple's own machine learning research team.
+Most people don't use these engines directly, though, and instead they just use an app that has the engines built in.
+The one that I use is LM Studio, which is free, and it's where I download and manage all of my models.
+Now, LM Studio is a desktop app that runs GGUF files with Llama CPP on Windows, Linux, and Mac.
+And on a Mac with Apple Silicon, it can also run MLX files.
+It has a search page where you can find and download models, a list of everything that you've downloaded, and a chat window to test them in.
+It can also run a model as a local server in the background, which means that other apps on your computer can use that model as well.
+And that's how we'll connect it to a harness later on.
+So the file is the model, the engine is what runs it, and the app is a thing that you click on.
+Now, when you use Claude or ChatGPT, a lot of things just work.
+You can ask Claude to search the web, and it searches the web.
+You can let Claude control your computer, build an app and run it, or connect to it your calendar and your email.
+It can also save skills that it uses again later and run a task on a schedule.
+But none of this is the model itself.
+The model only reads text and writes text back.
+And everything else lives in the software around the model, which is called the harness.
+So when the model wants to search the web, it writes a short message asking for a search.
+The harness is the part that actually runs that search and hands back the result.
+Then the model reads the results and decides what to do next.
+And then the harness just keeps looping and going until the job is done.
+Skills work in a similar way because a skill is just a folder of instructions that the harness has to load into context when the model needs it.
+With Claude, Anthropic actually built that harness for you.
+So all of it's already in the app.
+And some of it does need a paid plan like computer use and schedule tasks.
+But when you download a model, all you get is the model itself.
+So you have to pick the best harness for yourself.
+And a harness decides a lot about what your local AI can do, whether that's searching the web or editing files on your computer.
+In my experience, the same local model can feel pretty useless in a bare chat window and then properly capable once it has a good harness around it.
+So the model is the brain and it harnesses everything around it.
+And when you run AI locally, you're the one who has to choose the harness.
+And if a local model feels disappointing the first time that you try it, it's actually worth changing the harness before you blame the model.
+Now, there are two ways that I'd give a local model a harness.
+The first is LM Studio itself, because its chat window is a simple harness that looks a lot like chat GPT.
+You can attach documents like PDFs and word files to the chat.
+If a document is short, LM Studio just gives the model the entire document.
+And if it's very long, LM Studio picks out the relevant parts.
+And that's a pretty good place to start because there's nothing to set up, but it's just a chat window.
+So the same model can actually read your files and talk about them, but it cannot actually go and work on them for you.
+So the second harness, and the one that I actually use, is pi from pi.dev, which describes itself as a minimal agent harness.
+Pi is free and open source, and it runs in a terminal command, which is the plain text window where you can type commands into on your computer.
+I run it inside Cursor, which is a code editing tool with a terminal built in, so I can actually see the files that Pi is working on right next to it.
+And Pi can read and edit files, it can run commands, it can load skills, and it can connect into tools.
+And LM Studio still needs to run the model in the background.
+So Pi is the harness, and LM Studio is the engine.
+Now, the reason that I like Pi is that it starts with very little and you can build it up yourself.
+Pi's own site says that if you need a new command or a tool, you can just ask Pi to build it itself and it changes itself on a spot.
+So instead of hunting for new plugins, you can just ask Pi for what you want.
+It writes it, and then from there on, it has it as an ability.
+Over time, it turns into a harness that's set up exactly the way that you want to work.
+And just know that Pi doesn't ask before every action that it takes.
+So start inside it a folder that you're happy for it to change.
+So let's actually set one of these up together.
+And it's going to take us about five minutes plus the download time to actually download your model.
+So step one is to check how much memory you have.
+On a Mac, click the Apple menu, and then click About This Mac, and it shows your memory.
+On a Windows PC, open Task Manager, go to the Performance tab, click on GPU, and this is your graphics card, and then look for dedicated GPU memory, which is your VRAM.
+Step two is to pick the biggest model that fits with room left over for the context.
+My rule of thumb is to just keep the model file to about half of your memory.
+So on a 16-gig Mac, a file of up to about 8 gigs leaves enough room for the Mac operating system as well as your conversation.
+Now, Llama 3.1 8B at 4.9 gigs fits that super easily, which is why it's a good first model to learn on.
+Now, that same rule actually scales up with your memory.
+So, if you have a bigger Mac mini device or you have more VRAM, you can go for a bigger model.
+But again, if you just want to start with this small model, it's totally fine as well.
+For example, with a 32-gig device, you can run GPT-OSS 20B, which is a 14-gig download.
+With 128 gigs, like a DGX Spark, you could run GPT-OSS 120B, which is a 65-gig model.
+And with 512 gigs, like my Mac Studio, you can run Llama 3.1 405B, which is a 243-gig download.
+Now, Llama 3.1 came out in 2024, so once you've got it working, you can actually try a new model of the same size in the exact same way.
+Now, step three is the download.
+Go to lmstudio.ai forward slash download and then install LM Studio.
+The LM Studio homepage also shows a different app called Bionic, so make sure that you download the LM Studio itself.
+Then open the search page and search for Llama 3.1 8B.
+On a Mac, pick the 4-bit MLX version, and on a PC, pick the GGUF file that's labeled Q4_K_M.
+Now, one cool thing about LM Studio is it actually scans your device and it knows what kind of hardware you have.
+So it's also going to have a check mark against the file.
+And if it's too big, it'll be crossed out.
+And if it fits, it'll be recommended.
+Now, these two are the same 4-bit files that we looked at earlier.
+So either one is about a download of 5 gigs.
+And once it's downloaded, it shows up in your list of models.
+And that's where you load it or swap it for another one or delete it when you're done.
+Now, step four is your first chat.
+In LM Studio, you can go to the chat tab, load the model, and then set the context length to about 8,000 tokens, which for this model only adds up to about 1 gig of memory.
+Then paste in a long email or a document and ask for a summary.
+And you can watch how fast the words come out.
+That one test shows you both of the speeds from earlier.
+The weight before the first word is the reading speed.
+And then the pace of the words after that is the writing speed.
+Step five is to give it a harness.
+And this is how I do it.
+Install Pi with the one-line command on pi.dev, which also installs what Pi needs to run if you don't already have it.
+Then in LM Studio, make sure you have developer mode turn on, and then start the local server.
+And for working inside a harness like pi.dev, I'd set the context to around 16,000 tokens, which again for this model is about two gigs of memory.
+Open a folder in Cursor, open its terminal, type pi, and then tell pi to use the model that LM Studio is serving.
+The Pi docs show the exact view lines for connecting LM Studio, or you can paste them into Pi and ask it to set itself up.
+Now you can also make Pi build its first tool, and a good first tool is web search.
+I'll use Brave Search for this, and you can make a free account at brave.com forward slash search, forward slash API, and you can get about $5 of credit every month, which is about 1,000 searches.
+Although Brave Search does ask for a credit card to stop people abusing it, but they don't actually charge it, so it is still free for 1,000 searches.
+And Copy then just your API key ask Pi to add Brave WebSearch to itself using that key.
+Pi writes the tool, reloads, and then from there on, you can actually ask about anything that happened, for example, this week, and then you'll see it in search.
+You can read the results, and then you can get an answer.
+A small model like Llama 3.1 8B won't always get that right the first time.
+So if it does struggle, give it one small step at a time.
+Because just remember that we spoke about small models sometimes go into this loop, so you might need to get a bigger model.
+But yeah, keep in mind that the search itself goes out over the internet.
+So that part isn't offline anymore.
+And if something goes wrong, the fix usually comes from the first part of this video.
+If the model won't load or your computer slows right down, pick a smaller file or lower the context length because the two of them together have run out of memory.
+If the words come out too slowly, a smaller file will write faster because there's less to read for every token.
+And if the model starts repeating itself, start a fresh chat and give it a smaller job.
+A long conversation and a step that keeps failing are the two usual reasons that a small model loses track.
+And LM Studio is where I tell everyone to start because it handles the download, the engine, and the server for you.
+But it's not the only option.
+Ollama is another popular free app, and if you like the command line, you can run Llama CPP yourself.
+On my Mac Studio, I also use one called oMLX.
+It's free and open source.
+It only runs on Apple Silicon Macs and it runs MLX files.
+OMLX saves the model's memory of your conversation to your SSD.
+So when Pi sends a long chat back and forth, it doesn't have to re-read it each time.
+The oMLX team says that this cuts the wait time before the first word from over 30 seconds to under five on long agent chats.
+And for some models and architectures, it's actually faster than LM Studio.
+It also has its own way of shrinking models called oQ, which keeps more quality at the same size.
+And some models I run are actually the oQ versions made specifically for it.
+OMLX can also read the models that you've already downloaded in LM Studio, so you don't have to download them twice.
+As for sizes, a simple rule is that at four bits, a model takes about half a gigabyte for every billion in weights.
+Plus, you need room for your conversation.
+So an 8 billion weight model like Lama 3.1 8B is about 5 gigs, which suits a 16 gig Mac.
+And a 27 billion parameter weight model is about 16 gigs, which you'll need something like a 32 gig Mac machine.
+Once again, that's because the operating system takes a part of the unified memory.
+So just start small in LM Studio and then move up once you know what your computer can actually handle.
+And that's pretty much local AI from start to finish.
+In summary, a model is just a big file of weights and that loads into your memory along with your conversation, which is the context.
+The amount of memory that your machine has decides on what model fits, and the speed of that memory decides on how fast the model writes.
+Shrinking the model down is how a bigger model fits onto a smaller device.
+And then with this knowledge, we just need to pick the right model that can fit onto our computer.
+We can run it through an app like LM Studio, and then we can plug it into a harness like pi.dev and then give it a bunch of tools like WebSearch.
+Now, it won't be as good as a new Claude or ChatGPT models, but it is free, it's private, and it runs right there on your own desk.
