@@ -1,6 +1,6 @@
-# Bart Explains: open resources
+# Bart Explains Local AI: open resources
 
-Everything behind my videos on [Bart Explains](https://www.youtube.com/@bartexplains), open source: transcripts, fact-checks with every source, the config files I use on screen, and my own test numbers.
+Everything behind my videos on [Bart Explains Local AI](https://www.youtube.com/@bartexplains), open source: transcripts, sources and corrections for every claim, the config files I use on screen, and my own test numbers.
 
 - **[YouTube](youtube/)**: one folder per video, newest first.
 - **[Starter pack](starter-pack/)**: where to start with local AI, and the tools I actually use.
