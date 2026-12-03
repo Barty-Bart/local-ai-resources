@@ -1,5 +1,7 @@
 # LM Studio Explained: The Beginner Course (Full Course)
 
+[![LM Studio Explained: The Beginner Course (Full Course)](thumbnail.jpg)](https://www.youtube.com/watch?v=PS1w0aXahdY)
+
 ▶ **Watch:** https://www.youtube.com/watch?v=PS1w0aXahdY
 
 Published 2026-11-30 · [Transcript](transcript.txt) ([.srt](transcript.srt)) · [Sources and corrections](sources.md) · [Config files](configs/) · [Test numbers](tests.md)
