@@ -1,5 +1,5 @@
 """Speed test for any OpenAI-compatible server (Strata, LM Studio, llama.cpp).
-  python3 bench.py http://127.0.0.1:8080 MODEL_NAME "label" 3
+  python3 bench.py http://127.0.0.1:47831 MODEL_NAME "label" 3
 Prints the median time to first word and tokens a second for two fixed prompts."""
 import json, sys, time, urllib.request, random, statistics
 url, model, label, runs = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4])
@@ -21,6 +21,7 @@ def one(prompt, maxt):
                 delta = c.get("delta", {})
                 if delta.get("content") or delta.get("reasoning_content") or delta.get("reasoning"):
                     now = time.time(); first = first or now; last = now; n += 1
+    if first is None: sys.exit("No text came back: check the address and the model name.")
     gen = (usage or {}).get("completion_tokens", n)
     return {"ttft": first - t0, "tok_s": (gen - 1) / (last - first) if last > first else 0, "gen": gen}
 one("hi", 8)  # warm-up

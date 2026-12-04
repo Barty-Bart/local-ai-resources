@@ -20,7 +20,7 @@
   "name": "Inkling 2 Mini",
   "no_key": false,
   "parallel": 1,
-  "port": 8080,
+  "port": 47831,
   "schema": "strata.launch/1",
   "split_engine": null,
   "tune": "skip",

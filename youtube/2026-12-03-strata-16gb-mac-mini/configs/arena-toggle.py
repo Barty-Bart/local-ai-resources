@@ -9,6 +9,9 @@ CONFIG = Path.home() / ".local/share/strata/install/strata-q2_0.json"  # the 125
 
 if len(sys.argv) != 2:
     sys.exit(__doc__)
+if not CONFIG.exists():
+    sys.exit(f"Not found: {CONFIG}\nRun the 125B once with `strata launch` (step 3) first. Newer Strata versions may keep it elsewhere.")
+CONFIG.with_suffix(".json.bak").write_text(CONFIG.read_text())  # backup of Strata's own file
 c = json.loads(CONFIG.read_text())
 env = c.setdefault("env", {})
 if sys.argv[1] == "default":
