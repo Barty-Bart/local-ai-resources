@@ -1,0 +1,1847 @@
+1
+00:00:00,000 --> 00:00:01,850
+Would you believe me if I told you that
+
+2
+00:00:01,850 --> 00:00:04,990
+you can run a 66 gig, 125 billion
+
+3
+00:00:04,990 --> 00:00:07,990
+parameter AI model on a 16 gig Mac mini?
+
+4
+00:00:07,990 --> 00:00:10,060
+And that you can run it as fast as if that
+
+5
+00:00:10,060 --> 00:00:12,260
+model was only 10 gigs in size. Now,
+
+6
+00:00:12,260 --> 00:00:13,700
+normally to run really big models like
+
+7
+00:00:13,700 --> 00:00:15,240
+this, you'd either have to get yourself
+
+8
+00:00:15,240 --> 00:00:17,440
+another Mac mini so that your total memory
+
+9
+00:00:17,440 --> 00:00:19,370
+was bigger, you'd have to go for something
+
+10
+00:00:19,370 --> 00:00:21,400
+like a Mac studio, but both of these
+
+11
+00:00:21,400 --> 00:00:23,520
+options are actually really expensive. So
+
+12
+00:00:23,520 --> 00:00:25,380
+in this video, I'm going to show you a new
+
+13
+00:00:25,380 --> 00:00:27,180
+method of how you can run really big
+
+14
+00:00:27,180 --> 00:00:29,790
+models on really small devices. And, hey,
+
+15
+00:00:29,790 --> 00:00:31,560
+can get decent speeds out of them as well.
+
+16
+00:00:31,560 --> 00:00:33,710
+All right, let's get into it. So, up until
+
+17
+00:00:33,710 --> 00:00:36,050
+now, the main way to run local AI on a Mac
+
+18
+00:00:36,050 --> 00:00:38,290
+was by using an app, something like LM
+
+19
+00:00:38,290 --> 00:00:40,660
+Studio or Ollama. would download a model
+
+20
+00:00:40,660 --> 00:00:43,840
+in one of two formats, GGUF or MLX,
+
+21
+00:00:43,970 --> 00:00:46,110
+GGUF models run on an engine called
+
+22
+00:00:46,110 --> 00:00:49,140
+llama.cpp and MLX models run on Apple's
+
+23
+00:00:49,140 --> 00:00:51,780
+own MLX framework. LM Studio can actually run
+
+24
+00:00:51,780 --> 00:00:54,340
+both of these and on an M series chip,
+
+25
+00:00:54,340 --> 00:00:56,970
+like an M1 or later, MLX is usually a
+
+26
+00:00:56,970 --> 00:00:58,660
+little bit faster. but both of these
+
+27
+00:00:58,660 --> 00:01:00,900
+engines have a hard limit. The whole model
+
+28
+00:01:00,900 --> 00:01:02,800
+has to fit inside your Mac's unified
+
+29
+00:01:02,800 --> 00:01:05,340
+memory. And on a 16 gig Mac, you don't
+
+30
+00:01:05,340 --> 00:01:07,740
+actually get access to all 16 gigs. Things
+
+31
+00:01:07,740 --> 00:01:09,620
+like your Mac operating system, your
+
+32
+00:01:09,620 --> 00:01:11,520
+browser and. Any other actions you're
+
+33
+00:01:11,520 --> 00:01:13,430
+taking in different apps all have to take
+
+34
+00:01:13,430 --> 00:01:16,290
+a share. by default, a 16 gig Mac only
+
+35
+00:01:16,290 --> 00:01:19,070
+lets the GPU use around 12 gigabytes. And
+
+36
+00:01:19,070 --> 00:01:20,950
+those 12 gigabytes have to hold two
+
+37
+00:01:20,950 --> 00:01:23,330
+things, the model's weights and the
+
+38
+00:01:23,330 --> 00:01:25,130
+context, which is the memory for your
+
+39
+00:01:25,130 --> 00:01:25,980
+conversation.
+
+40
+00:01:26,370 --> 00:01:28,650
+on a small Mac, the space for a model is
+
+41
+00:01:28,650 --> 00:01:31,720
+already pretty small. thankfully, recently
+
+42
+00:01:31,720 --> 00:01:34,020
+a new engine came out called Strata. runs
+
+43
+00:01:34,020 --> 00:01:35,880
+the same GGUF models that you already
+
+44
+00:01:35,880 --> 00:01:37,920
+know, and it gives you two massive
+
+45
+00:01:37,920 --> 00:01:40,140
+upgrades. First, it runs the models that
+
+46
+00:01:40,140 --> 00:01:42,260
+fit inside your memory faster than LM
+
+47
+00:01:42,260 --> 00:01:44,380
+Studio does, And second, it can run models
+
+48
+00:01:44,380 --> 00:01:46,120
+that are far bigger than your memory by
+
+49
+00:01:46,120 --> 00:01:48,240
+using a technique called SSD streaming.
+
+50
+00:01:48,240 --> 00:01:49,790
+This means that Strata reads part of the
+
+51
+00:01:49,790 --> 00:01:51,600
+model from your memory and then reads the
+
+52
+00:01:51,600 --> 00:01:53,680
+rest straight off your SSD while it
+
+53
+00:01:53,680 --> 00:01:55,740
+writes. Now, streaming a model that big is
+
+54
+00:01:55,740 --> 00:01:57,950
+normally pretty slow, but I found a way to
+
+55
+00:01:57,950 --> 00:02:00,230
+make it run about as fast as a small model
+
+56
+00:02:00,230 --> 00:02:02,280
+that fits entirely in your memory. So make
+
+57
+00:02:02,280 --> 00:02:03,280
+sure you stick around to the end of the
+
+58
+00:02:03,280 --> 00:02:05,020
+video and I'll show you how to do that. To
+
+59
+00:02:05,020 --> 00:02:07,160
+get started, go to Strata's GitHub page,
+
+60
+00:02:07,160 --> 00:02:08,420
+which I'm going to link below in the first
+
+61
+00:02:08,420 --> 00:02:10,590
+comment, and download the DMG package for
+
+62
+00:02:10,590 --> 00:02:12,830
+Mac. is free and open source, so all you
+
+63
+00:02:12,830 --> 00:02:14,330
+need to do is just download it, install
+
+64
+00:02:14,330 --> 00:02:16,000
+it, and then open it up. Just note that
+
+65
+00:02:16,000 --> 00:02:17,760
+you will need an Apple Silicon Mac, so
+
+66
+00:02:17,760 --> 00:02:20,180
+like an M1 or newer. when you open up
+
+67
+00:02:20,180 --> 00:02:21,740
+Strata for the first time, you'll see that
+
+68
+00:02:21,740 --> 00:02:23,940
+it's a chat app, a lot like LM Studio,
+
+69
+00:02:23,990 --> 00:02:25,570
+with the engine running underneath. You
+
+70
+00:02:25,570 --> 00:02:26,890
+can download your models right inside
+
+71
+00:02:26,890 --> 00:02:28,880
+Strata and then start chatting with them.
+
+72
+00:02:28,910 --> 00:02:30,590
+the interface should feel pretty familiar
+
+73
+00:02:30,590 --> 00:02:32,650
+because it's very similar to a lot of AI
+
+74
+00:02:32,650 --> 00:02:34,350
+tools. And speaking of chatting with
+
+75
+00:02:34,350 --> 00:02:36,510
+models, let's go down to the models tab.
+
+76
+00:02:36,510 --> 00:02:37,800
+Now, this is the first thing that we need
+
+77
+00:02:37,800 --> 00:02:40,020
+to know. Strata doesn't actually run every
+
+78
+00:02:40,020 --> 00:02:42,260
+AI model. On a Mac, it supports exactly
+
+79
+00:02:42,260 --> 00:02:45,640
+three, Qwen 3.8 Flash Next from Alibaba,
+
+80
+00:02:45,660 --> 00:02:48,440
+Hy4 Flash from Tencent, and Inkling 2 Mini
+
+81
+00:02:48,440 --> 00:02:50,300
+from Thinking Machines. If your favorite
+
+82
+00:02:50,300 --> 00:02:52,250
+model isn't one of these, right now,
+
+83
+00:02:52,250 --> 00:02:53,600
+Strata will not accept it. And
+
+84
+00:02:53,600 --> 00:02:55,280
+interestingly, all three of these models
+
+85
+00:02:55,280 --> 00:02:57,090
+have one thing in common. They're all
+
+86
+00:02:57,090 --> 00:02:59,790
+mixture of experts models or MoE for
+
+87
+00:02:59,790 --> 00:03:01,570
+short. to explain the difference a little
+
+88
+00:03:01,570 --> 00:03:04,150
+bit in a normal model, a dense model,
+
+89
+00:03:04,150 --> 00:03:06,150
+every parameter is used to calculate every
+
+90
+00:03:06,150 --> 00:03:08,460
+single token. So a 26 billion parameter
+
+91
+00:03:08,460 --> 00:03:11,010
+dense model. Does 26 billion parameters
+
+92
+00:03:11,010 --> 00:03:13,120
+worth of work everywhere that it writes.
+
+93
+00:03:13,190 --> 00:03:14,870
+on the other hand, a mixture of experts
+
+94
+00:03:14,870 --> 00:03:16,990
+model is split into lots of smaller blocks
+
+95
+00:03:16,990 --> 00:03:19,160
+called experts. And for each token, a
+
+96
+00:03:19,160 --> 00:03:21,040
+small router just picks a few experts to
+
+97
+00:03:21,040 --> 00:03:23,240
+use, and then the rest to idle. Inkling 2
+
+98
+00:03:23,240 --> 00:03:25,100
+Mini, for example, has 26 billion
+
+99
+00:03:25,100 --> 00:03:26,920
+parameters. only about three and a half
+
+100
+00:03:26,920 --> 00:03:29,520
+billion are active on each token. Hy4
+
+101
+00:03:29,520 --> 00:03:32,460
+Flash has 220 billion with only about
+
+102
+00:03:32,460 --> 00:03:34,490
+12 billion active. this means that you get
+
+103
+00:03:34,490 --> 00:03:36,570
+the knowledge of a really big model with
+
+104
+00:03:36,570 --> 00:03:39,060
+the speed of a much smaller model. keep
+
+105
+00:03:39,060 --> 00:03:40,460
+that in mind, the fact that these are all
+
+106
+00:03:40,460 --> 00:03:42,310
+MoEs, Because this is the reason why my
+
+107
+00:03:42,310 --> 00:03:44,280
+speedup trick at the very end of the video
+
+108
+00:03:44,280 --> 00:03:46,210
+actually works. And next to the model
+
+109
+00:03:46,210 --> 00:03:48,200
+name, you can pick the version. one that I
+
+110
+00:03:48,200 --> 00:03:50,780
+use for my Mac mini test is Qwen 3.8 Flash
+
+111
+00:03:50,780 --> 00:03:53,930
+Next, the Q2 underscore zero build.
+
+112
+00:03:54,070 --> 00:03:56,590
+125 billion parameters, squeezed down to
+
+113
+00:03:56,590 --> 00:03:59,090
+about two bits per weight, results in a
+
+114
+00:03:59,090 --> 00:04:01,970
+66.4 gigabyte download across two
+
+115
+00:04:01,970 --> 00:04:03,970
+files. Now, before you download 66
+
+116
+00:04:03,970 --> 00:04:06,540
+gigabytes, just run the plan check. you're
+
+117
+00:04:06,540 --> 00:04:08,240
+in the terminal, it's just strata launch
+
+118
+00:04:08,240 --> 00:04:10,710
+dash dash plan, then the model name. It
+
+119
+00:04:10,710 --> 00:04:12,230
+downloads nothing onto your device, but it
+
+120
+00:04:12,230 --> 00:04:13,530
+just tells you if the model is going to
+
+121
+00:04:13,530 --> 00:04:15,590
+fit. And for example, on my Mac mini, said
+
+122
+00:04:15,590 --> 00:04:17,390
+that no size of this model fits into the
+
+123
+00:04:17,390 --> 00:04:19,360
+16 gigs of memory. So the experts would
+
+124
+00:04:19,360 --> 00:04:21,260
+have to be read from the SSD that it may
+
+125
+00:04:21,260 --> 00:04:23,090
+actually be a little bit slower. the good
+
+126
+00:04:23,090 --> 00:04:24,730
+thing is that it didn't refuse to load the
+
+127
+00:04:24,730 --> 00:04:26,590
+model. Now you are going to need about 68
+
+128
+00:04:26,590 --> 00:04:29,160
+gigabytes free on your Mac's internal SSD,
+
+129
+00:04:29,160 --> 00:04:31,910
+which includes the 66.4 gigabyte model
+
+130
+00:04:31,910 --> 00:04:33,370
+Plus about one and a half gigabytes that
+
+131
+00:04:33,370 --> 00:04:35,510
+Strata builds the very first time. you
+
+132
+00:04:35,510 --> 00:04:37,010
+won't actually be able to use an external
+
+133
+00:04:37,010 --> 00:04:38,910
+hard drive here, because Strata only
+
+134
+00:04:38,910 --> 00:04:41,160
+streams from the internal SSD. Next, you
+
+135
+00:04:41,160 --> 00:04:43,020
+can pick your settings, like the context
+
+136
+00:04:43,020 --> 00:04:45,020
+length, It's 8K by default, and then you
+
+137
+00:04:45,020 --> 00:04:46,660
+can click load model. And when it's
+
+138
+00:04:46,660 --> 00:04:47,980
+loaded, you can chat with it straight
+
+139
+00:04:47,980 --> 00:04:50,280
+away. my first test, I wanted to benchmark
+
+140
+00:04:50,280 --> 00:04:52,460
+the speeds if the model fit entirely into
+
+141
+00:04:52,460 --> 00:04:54,500
+the unified memory. So, I used the exact
+
+142
+00:04:54,500 --> 00:04:56,840
+same file in both apps, LM Studio and
+
+143
+00:04:56,840 --> 00:04:59,530
+Strata, I used Inkling 2 Mini, and I had
+
+144
+00:04:59,530 --> 00:05:02,720
+Unsloth's UD-Q2_K_XL build. Which is
+
+145
+00:05:02,720 --> 00:05:05,920
+9.14 gigabytes. So again, I use the 16
+
+146
+00:05:05,920 --> 00:05:08,180
+gig Mac mini. I had the same questions,
+
+147
+00:05:08,180 --> 00:05:10,920
+the same 8k token context window, I only
+
+148
+00:05:10,920 --> 00:05:13,190
+opened up and tested one app at a time.
+
+149
+00:05:13,230 --> 00:05:14,870
+ended up measuring two different speeds
+
+150
+00:05:14,870 --> 00:05:16,990
+here. measured decode, which is how fast
+
+151
+00:05:16,990 --> 00:05:19,310
+the model writes in tokens per second. And
+
+152
+00:05:19,310 --> 00:05:21,110
+I measured pre-fill, which is how fast the
+
+153
+00:05:21,110 --> 00:05:22,750
+model reads your prompt before it starts
+
+154
+00:05:22,750 --> 00:05:24,720
+writing. On a short question, you barely
+
+155
+00:05:24,720 --> 00:05:26,740
+notice pre-fill. But if you upload a long
+
+156
+00:05:26,740 --> 00:05:28,350
+document, this is where most of the wait
+
+157
+00:05:28,350 --> 00:05:30,790
+time comes from. In LM Studio on llama.cpp
+
+158
+00:05:30,790 --> 00:05:33,900
+Inkling 2 Mini used 8.5 gigabytes of
+
+159
+00:05:33,900 --> 00:05:36,490
+memory. It decoded at 11.8 tokens per
+
+160
+00:05:36,490 --> 00:05:39,160
+second. And on a 6.3 thousand token
+
+161
+00:05:39,160 --> 00:05:41,920
+document, prefilled at 187 tokens a
+
+162
+00:05:41,920 --> 00:05:44,700
+second, so I waited roughly around 33.7
+
+163
+00:05:44,700 --> 00:05:47,070
+seconds, for the first word. I loaded the
+
+164
+00:05:47,070 --> 00:05:49,270
+same model in Strata, And it actually
+
+165
+00:05:49,270 --> 00:05:51,350
+crashed on every single request. The error
+
+166
+00:05:51,350 --> 00:05:53,760
+was insufficient memory. And this is
+
+167
+00:05:53,760 --> 00:05:55,240
+actually pretty interesting. Here's why.
+
+168
+00:05:55,240 --> 00:05:57,300
+When Strata loads a model, it converts it
+
+169
+00:05:57,300 --> 00:05:59,880
+into its own format for the Apple GPU. So
+
+170
+00:05:59,880 --> 00:06:02,920
+that 9.14 gigabyte file became 11 an
+
+171
+00:06:02,920 --> 00:06:05,230
+11.8 gigabyte block in memory And the
+
+172
+00:06:05,230 --> 00:06:07,990
+GPU's default limit on a 16 gig Mac mini,
+
+173
+00:06:07,990 --> 00:06:09,860
+like we mentioned earlier in the video is
+
+174
+00:06:09,860 --> 00:06:12,100
+around 12 gigabytes. So it actually filled
+
+175
+00:06:12,100 --> 00:06:13,680
+the entire allowance with just the model
+
+176
+00:06:13,680 --> 00:06:15,350
+weights themselves. And then I ran out of
+
+177
+00:06:15,350 --> 00:06:17,180
+room for the very first token. this was
+
+178
+00:06:17,180 --> 00:06:18,980
+actually my first learning. So it was the
+
+179
+00:06:18,980 --> 00:06:20,690
+same model that we used, Strata needed
+
+180
+00:06:20,690 --> 00:06:22,970
+more memory to run it than LM Studio did.
+
+181
+00:06:22,970 --> 00:06:24,650
+So the outcome of this is that on a small
+
+182
+00:06:24,650 --> 00:06:26,170
+Mac that actually limits what kind of
+
+183
+00:06:26,170 --> 00:06:28,510
+models you can use. Now, there is one fix
+
+184
+00:06:28,510 --> 00:06:30,710
+here. You can use a terminal command to
+
+185
+00:06:30,710 --> 00:06:33,350
+raise the GPU limit from 12 gigabytes to
+
+186
+00:06:33,350 --> 00:06:35,350
+14. I'm going to list that on a screen
+
+187
+00:06:35,350 --> 00:06:37,100
+right now. this basically means that
+
+188
+00:06:37,100 --> 00:06:38,860
+you're reserving a little bit more memory.
+
+189
+00:06:38,860 --> 00:06:40,900
+for your GPU. you do end up running this
+
+190
+00:06:40,900 --> 00:06:42,790
+command in your terminal on your Mac, it's
+
+191
+00:06:42,790 --> 00:06:44,190
+actually going to reset when you restart
+
+192
+00:06:44,190 --> 00:06:45,510
+your Mac, so don't worry about it, nothing
+
+193
+00:06:45,510 --> 00:06:47,340
+is permanent. Now, after we did this,
+
+194
+00:06:47,340 --> 00:06:49,220
+Strata actually loaded the model. With the
+
+195
+00:06:49,220 --> 00:06:51,710
+full 8K context roughly around 13
+
+196
+00:06:51,710 --> 00:06:53,610
+gigabytes in total. And here are the
+
+197
+00:06:53,610 --> 00:06:55,350
+results. So again, it was the same file,
+
+198
+00:06:55,350 --> 00:06:57,530
+same questions. remember that for decode
+
+199
+00:06:57,530 --> 00:06:59,730
+in LM Studio, we had 11.8 tokens per
+
+200
+00:06:59,730 --> 00:07:02,360
+second, but on Strata, we had 20.8, Which
+
+201
+00:07:02,360 --> 00:07:04,590
+is 1.7 times faster. And on a longer
+
+202
+00:07:04,590 --> 00:07:07,590
+output, we had 11.7 in LM Studio versus
+
+203
+00:07:07,590 --> 00:07:10,530
+19.9 in Strata. Pre-fill in LM
+
+204
+00:07:10,530 --> 00:07:13,460
+Studio, we had 187 tokens a second. And in
+
+205
+00:07:13,460 --> 00:07:16,550
+Strata we had 269, which is 1.4 times
+
+206
+00:07:16,550 --> 00:07:19,670
+faster. the first word on that 6,300 token
+
+207
+00:07:19,670 --> 00:07:22,630
+document came after 23.4 seconds instead
+
+208
+00:07:22,630 --> 00:07:25,560
+of 33.7. put it into real terms, a
+
+209
+00:07:25,560 --> 00:07:28,060
+300 word answer is roughly around 400
+
+210
+00:07:28,060 --> 00:07:30,660
+tokens. LM Studio writes that in about 34
+
+211
+00:07:30,660 --> 00:07:33,330
+seconds, but Strata writes it in about 19.
+
+212
+00:07:33,330 --> 00:07:35,750
+Now, LM Studio did win one thing here. On
+
+213
+00:07:35,750 --> 00:07:37,690
+a short question, its first word came out
+
+214
+00:07:37,690 --> 00:07:39,800
+in about half a second. Strata took
+
+215
+00:07:39,800 --> 00:07:42,550
+roughly 1.4 seconds. for this setup where
+
+216
+00:07:42,550 --> 00:07:43,730
+we're trying to get the model to fit
+
+217
+00:07:43,730 --> 00:07:46,220
+entirely within the unified memory, is the
+
+218
+00:07:46,220 --> 00:07:48,510
+real cost on that 16 gig setup. While
+
+219
+00:07:48,510 --> 00:07:50,690
+Strata was running, the Mac had 2 % of its
+
+220
+00:07:50,690 --> 00:07:52,860
+memory free, and it had pushed 5.2
+
+221
+00:07:52,860 --> 00:07:55,360
+gigabytes out to swap on the SSD. it's
+
+222
+00:07:55,360 --> 00:07:57,180
+faster, but it actually consumes almost
+
+223
+00:07:57,180 --> 00:07:58,680
+the entire machine. So when you're trying
+
+224
+00:07:58,680 --> 00:08:00,340
+to fit the entire model into unified
+
+225
+00:08:00,340 --> 00:08:02,600
+memory, using Strata, make sure you close
+
+226
+00:08:02,600 --> 00:08:04,680
+all your other apps. And now for the big
+
+227
+00:08:04,680 --> 00:08:07,070
+test. So this is where I use Qwen 3.8
+
+228
+00:08:07,070 --> 00:08:10,100
+Flash next. Q2 underscore zero, which is
+
+229
+00:08:10,100 --> 00:08:13,300
+the 125 billion parameter 66.4
+
+230
+00:08:13,300 --> 00:08:15,890
+gigabyte model. is about four times of the
+
+231
+00:08:15,890 --> 00:08:18,110
+entire Mac Mini's memory. for my first
+
+232
+00:08:18,110 --> 00:08:20,030
+test, I tried to load it up inside LM
+
+233
+00:08:20,030 --> 00:08:22,220
+Studio, and it actually refused to load,
+
+234
+00:08:22,220 --> 00:08:24,100
+which is not a surprise. said the model
+
+235
+00:08:24,100 --> 00:08:27,120
+needs about 65.3 gigabytes of memory. And
+
+236
+00:08:27,120 --> 00:08:28,640
+that loading it would likely freeze the
+
+237
+00:08:28,640 --> 00:08:30,880
+system. then I tried Strata on the same
+
+238
+00:08:30,880 --> 00:08:33,380
+Mac and using its default settings. So 12
+
+239
+00:08:33,380 --> 00:08:35,730
+gigabytes of memory it loaded in 46
+
+240
+00:08:35,730 --> 00:08:38,250
+seconds and it actually ran. decoded at
+
+241
+00:08:38,250 --> 00:08:40,520
+five tokens a second on a short question
+
+242
+00:08:40,520 --> 00:08:43,610
+and 5.4 on a longer output. At five tokens
+
+243
+00:08:43,610 --> 00:08:46,230
+a second, a 300 word answer takes about 80
+
+244
+00:08:46,230 --> 00:08:48,820
+seconds. Pre-fill on that setup was 104 tokens
+
+245
+00:08:48,820 --> 00:08:51,990
+a second, So a 3,500 token document took
+
+246
+00:08:51,990 --> 00:08:54,270
+about 34 seconds before the first word was
+
+247
+00:08:54,270 --> 00:08:56,230
+shown. Now, as you might be thinking that
+
+248
+00:08:56,230 --> 00:08:58,390
+is slow and I totally agree. And I
+
+249
+00:08:58,390 --> 00:08:59,710
+actually think it's a little bit too slow
+
+250
+00:08:59,710 --> 00:09:01,610
+to actually work with. So I tried to dig
+
+251
+00:09:01,610 --> 00:09:03,760
+into why it was. now this is my call out
+
+252
+00:09:03,760 --> 00:09:05,500
+to earlier in a video. Remember how I
+
+253
+00:09:05,500 --> 00:09:07,480
+mentioned that this is an MoE mixture of
+
+254
+00:09:07,480 --> 00:09:10,000
+experts model. Where for each token, only
+
+255
+00:09:10,000 --> 00:09:12,140
+a few of the experts do the work. Now, I
+
+256
+00:09:12,140 --> 00:09:13,880
+ended up finding out that Strata keeps the
+
+257
+00:09:13,880 --> 00:09:15,860
+parts of the model that run on every token
+
+258
+00:09:15,860 --> 00:09:17,870
+in the memory. And it gives the experts
+
+259
+00:09:17,870 --> 00:09:19,610
+their own space inside your unified
+
+260
+00:09:19,610 --> 00:09:21,920
+memory, which it calls the arena. this
+
+261
+00:09:21,920 --> 00:09:23,780
+means that any expert that is inside the
+
+262
+00:09:23,780 --> 00:09:25,860
+arena is read from memory, which is super
+
+263
+00:09:25,860 --> 00:09:28,160
+fast, and any expert that isn't inside the
+
+264
+00:09:28,160 --> 00:09:30,560
+arena is read off the SSD, which is much
+
+265
+00:09:30,560 --> 00:09:32,820
+slower. On the 16 gig Mac, Strata set the
+
+266
+00:09:32,820 --> 00:09:35,640
+arena to just 0.8 gigabytes. keeps about
+
+267
+00:09:35,640 --> 00:09:37,440
+seven gigabytes free for the Mac operating
+
+268
+00:09:37,440 --> 00:09:39,940
+system on purpose. the always use parts
+
+269
+00:09:39,940 --> 00:09:41,570
+take most of the rest. this meant that
+
+270
+00:09:41,570 --> 00:09:43,860
+almost every expert came off the SSD. And
+
+271
+00:09:43,860 --> 00:09:46,140
+at that setting, it was reading about 0.7
+
+272
+00:09:46,140 --> 00:09:48,190
+gigabytes from the SSD for every single
+
+273
+00:09:48,190 --> 00:09:50,520
+token. SSD was running flat out at about 3
+
+274
+00:09:50,520 --> 00:09:52,560
+gigabytes a second. And that was the speed
+
+275
+00:09:52,560 --> 00:09:54,450
+limit. I thought, what if I can make the
+
+276
+00:09:54,450 --> 00:09:56,510
+arena bigger and keep more experts inside
+
+277
+00:09:56,510 --> 00:09:58,220
+the memory? Now there's no button for that
+
+278
+00:09:58,220 --> 00:10:00,380
+inside the actual app itself, there is a
+
+279
+00:10:00,380 --> 00:10:01,700
+setting inside Strata's configuration
+
+280
+00:10:01,700 --> 00:10:03,950
+file. I've actually put a small script
+
+281
+00:10:03,950 --> 00:10:06,030
+that you can find on a GitHub repo. which
+
+282
+00:10:06,030 --> 00:10:07,430
+is gonna hold all the resources for this
+
+283
+00:10:07,430 --> 00:10:09,040
+video. I'm gonna keep that in the first
+
+284
+00:10:09,040 --> 00:10:11,000
+comment below. after I ran that setting,
+
+285
+00:10:11,000 --> 00:10:12,430
+this is what happened. again, we had the
+
+286
+00:10:12,430 --> 00:10:14,460
+same model and the same Mac mini. When the
+
+287
+00:10:14,460 --> 00:10:16,660
+arena was set to 0.8 gigabytes, we had
+
+288
+00:10:16,660 --> 00:10:18,860
+five tokens a second on a question and
+
+289
+00:10:18,860 --> 00:10:21,630
+five then 5.4 on a bigger output. when I
+
+290
+00:10:21,630 --> 00:10:24,750
+bumped up the arena to 4GB, we had 8.2
+
+291
+00:10:24,750 --> 00:10:27,460
+and 9.3. when I bumped the arena up to six
+
+292
+00:10:27,460 --> 00:10:30,350
+gigabytes, we had 9.8 and 11.5. And the
+
+293
+00:10:30,350 --> 00:10:33,070
+SSD reads dropped from 0.7 gigabytes per
+
+294
+00:10:33,070 --> 00:10:36,160
+token to about 0.25. So we actually got a
+
+295
+00:10:36,160 --> 00:10:38,730
+fantastic result here. at six gigabytes,
+
+296
+00:10:38,860 --> 00:10:41,480
+the 125 billion parameter model writes at
+
+297
+00:10:41,480 --> 00:10:44,020
+about 11.5 tokens per second. remember the
+
+298
+00:10:44,020 --> 00:10:46,190
+Inkling 2 Mini model in the LM Studio test.
+
+299
+00:10:46,200 --> 00:10:48,920
+That wrote at 11.8 tokens per second. in
+
+300
+00:10:48,920 --> 00:10:50,880
+my opinion, that's a like for like speed,
+
+301
+00:10:50,880 --> 00:10:53,280
+but by using an unlike for unlike model.
+
+302
+00:10:53,350 --> 00:10:55,510
+that 300 word answer went from about 80
+
+303
+00:10:55,510 --> 00:10:58,120
+seconds to 35. Now I stopped at six
+
+304
+00:10:58,120 --> 00:11:00,260
+gigabytes on purpose because at that point
+
+305
+00:11:00,260 --> 00:11:02,730
+the Mac had 25 % of its memory free
+
+306
+00:11:02,780 --> 00:11:04,780
+pushing it further on the 16 gig device
+
+307
+00:11:04,780 --> 00:11:06,460
+actually risks freezing the entire
+
+308
+00:11:06,460 --> 00:11:08,680
+machine. this is also why having more
+
+309
+00:11:08,680 --> 00:11:11,760
+memory helps. a 24 gig or a 32 gig Mac,
+
+310
+00:11:11,760 --> 00:11:13,420
+you can give the arena far more room
+
+311
+00:11:13,420 --> 00:11:15,310
+without forcing anything. Strata's
+
+312
+00:11:15,310 --> 00:11:17,290
+developer measured about 14 tokens a
+
+313
+00:11:17,290 --> 00:11:19,940
+second on a 32 gig M4 Mac mini. Now,
+
+314
+00:11:19,940 --> 00:11:21,500
+again, this is probably using Strata's
+
+315
+00:11:21,500 --> 00:11:23,200
+default settings and they could have
+
+316
+00:11:23,200 --> 00:11:24,710
+pushed a little bit further. if you do
+
+317
+00:11:24,710 --> 00:11:26,190
+have a slightly bigger Mac mini and you
+
+318
+00:11:26,190 --> 00:11:27,840
+end up testing this out, I'd love to know
+
+319
+00:11:27,840 --> 00:11:29,460
+your speeds in the comment below. Now, the
+
+320
+00:11:29,460 --> 00:11:30,880
+next question that I had was whether you
+
+321
+00:11:30,880 --> 00:11:32,400
+could use this outside of Strata's own
+
+322
+00:11:32,400 --> 00:11:34,720
+chat. And the answer is that, yes, you
+
+323
+00:11:34,720 --> 00:11:36,640
+can. If we go back into Strata and we go
+
+324
+00:11:36,640 --> 00:11:39,010
+to the left-hand sidebar, we click on more
+
+325
+00:11:39,010 --> 00:11:40,990
+and then serving, we can actually see that
+
+326
+00:11:40,990 --> 00:11:43,210
+Strata runs a local server just like LM
+
+327
+00:11:43,210 --> 00:11:45,580
+Studio does. This gives us an API address,
+
+328
+00:11:45,580 --> 00:11:48,740
+which is a HTTP local host port. it speaks
+
+329
+00:11:48,740 --> 00:11:51,610
+the same API format as OpenAI. this is
+
+330
+00:11:51,610 --> 00:11:53,230
+actually the most default format for
+
+331
+00:11:53,230 --> 00:11:55,880
+communicating with AI APIs. So any tool
+
+332
+00:11:55,880 --> 00:11:57,680
+that lets you set up an OpenAI-compatible
+
+333
+00:11:57,680 --> 00:12:00,250
+base URL. can actually use your Strata AI
+
+334
+00:12:00,250 --> 00:12:02,370
+model. example, you can point a Hermes
+
+335
+00:12:02,370 --> 00:12:04,020
+agent at that address and it can run on
+
+336
+00:12:04,020 --> 00:12:06,840
+that 125 billion parameter model locally
+
+337
+00:12:06,840 --> 00:12:08,870
+on your 16 gig Mac mini.
+
+338
+00:12:09,300 --> 00:12:11,030
+maybe one of your questions now is 11
+
+339
+00:12:11,030 --> 00:12:13,170
+tokens per second actually usable? Well,
+
+340
+00:12:13,170 --> 00:12:15,750
+in my opinion, 30 to 40 tokens a second is
+
+341
+00:12:15,750 --> 00:12:18,160
+the minimum for real-time work. We're
+
+342
+00:12:18,160 --> 00:12:19,440
+actually chatting back and forth and
+
+343
+00:12:19,440 --> 00:12:21,110
+waiting on every answer. Cloud models
+
+344
+00:12:21,110 --> 00:12:23,150
+usually run at a hundred plus tokens per
+
+345
+00:12:23,150 --> 00:12:25,690
+second or more. at five to 11 tokens per
+
+346
+00:12:25,690 --> 00:12:27,650
+second, this is not a chat replacement.
+
+347
+00:12:27,650 --> 00:12:29,310
+But to be honest with you, even five
+
+348
+00:12:29,310 --> 00:12:31,290
+tokens a second is fine for jobs that you
+
+349
+00:12:31,290 --> 00:12:32,870
+want to leave running overnight. this is
+
+350
+00:12:32,870 --> 00:12:34,670
+where having a Mac Mini is actually really
+
+351
+00:12:34,670 --> 00:12:35,860
+good because Cause you can just leave it
+
+352
+00:12:35,860 --> 00:12:38,060
+sitting there working 24 seven. But then
+
+353
+00:12:38,060 --> 00:12:39,920
+the next question is, if it's reading the
+
+354
+00:12:39,920 --> 00:12:41,800
+model of the SSD all night, does that
+
+355
+00:12:41,800 --> 00:12:43,550
+actually wear down the drive? well, I
+
+356
+00:12:43,550 --> 00:12:45,390
+ended up checking my SSD's own counters
+
+357
+00:12:45,390 --> 00:12:47,970
+during every test the default arena, in
+
+358
+00:12:47,970 --> 00:12:50,350
+about four minutes, Strata read 699
+
+359
+00:12:50,350 --> 00:12:52,990
+gigabytes and wrote just 155
+
+360
+00:12:52,990 --> 00:12:56,160
+megabytes. gigabyte arena, it read 240
+
+361
+00:12:56,160 --> 00:12:59,190
+gigabytes. And wrote 101 megabytes. this
+
+362
+00:12:59,190 --> 00:13:01,450
+is important because SSDs tend to wear out
+
+363
+00:13:01,450 --> 00:13:03,460
+more from writing and less so from
+
+364
+00:13:03,460 --> 00:13:05,750
+reading. a drive's lifespan is actually
+
+365
+00:13:05,750 --> 00:13:08,250
+rated in terabytes written. So Strata's
+
+366
+00:13:08,250 --> 00:13:10,090
+streaming is almost entirely the kind of
+
+367
+00:13:10,090 --> 00:13:12,050
+work that doesn't count against it. really
+
+368
+00:13:12,050 --> 00:13:14,070
+the only big write that we do here is when
+
+369
+00:13:14,070 --> 00:13:16,210
+we get the 66 gig model and we write it to
+
+370
+00:13:16,210 --> 00:13:18,560
+the SSD at the very start of this process.
+
+371
+00:13:18,560 --> 00:13:20,510
+now in saying this, there are two open
+
+372
+00:13:20,510 --> 00:13:22,110
+questions that I haven't fully tested.
+
+373
+00:13:22,110 --> 00:13:23,880
+first, I haven't actually tested what a
+
+374
+00:13:23,880 --> 00:13:26,970
+full year of 24-7 reading to the drive.
+
+375
+00:13:26,990 --> 00:13:28,650
+then second, how much of this actually
+
+376
+00:13:28,650 --> 00:13:30,510
+slows down everything else that the SSD
+
+377
+00:13:30,510 --> 00:13:32,800
+uses. Like, for example, if you have an
+
+378
+00:13:32,800 --> 00:13:34,520
+agent trying to work with files on your.
+
+379
+00:13:34,520 --> 00:13:36,660
+desktop the same time that Strata is doing
+
+380
+00:13:36,660 --> 00:13:37,930
+the SSD streaming.
+
+381
+00:13:38,320 --> 00:13:39,500
+you have a Mac and you end up testing
+
+382
+00:13:39,500 --> 00:13:41,000
+either of those, I'd love to know about
+
+383
+00:13:41,000 --> 00:13:42,780
+your experience in the comments below. all
+
+384
+00:13:42,780 --> 00:13:43,920
+right, and for this last part of the
+
+385
+00:13:43,920 --> 00:13:45,560
+video, I want to go over some limits that
+
+386
+00:13:45,560 --> 00:13:46,940
+I found and then answer some other
+
+387
+00:13:46,940 --> 00:13:48,810
+questions that you might be asking. So in
+
+388
+00:13:48,810 --> 00:13:51,060
+terms of limits, I found four. first limit
+
+389
+00:13:51,060 --> 00:13:52,840
+is that on a Mac, it only runs these three
+
+390
+00:13:52,840 --> 00:13:54,710
+models right now, maybe that'll change in
+
+391
+00:13:54,710 --> 00:13:56,170
+the future and we can get some more models
+
+392
+00:13:56,170 --> 00:13:58,490
+later on. Two, it's still pretty new.
+
+393
+00:13:58,490 --> 00:14:00,250
+Strata first came out in September and
+
+394
+00:14:00,250 --> 00:14:02,380
+it's had more than 70 releases since then.
+
+395
+00:14:02,410 --> 00:14:03,590
+if you use Strata, make sure that you
+
+396
+00:14:03,590 --> 00:14:05,540
+update regularly. I did all my tests in
+
+397
+00:14:05,540 --> 00:14:08,710
+this video on version 0.2.23. limit
+
+398
+00:14:08,710 --> 00:14:11,380
+is memory. a 16 gig device, the small
+
+399
+00:14:11,380 --> 00:14:13,430
+model that actually ran in LM Studio,
+
+400
+00:14:13,740 --> 00:14:15,730
+actually run inside Strata. So we had to
+
+401
+00:14:15,730 --> 00:14:17,430
+raise the GPU limit, which actually puts
+
+402
+00:14:17,430 --> 00:14:19,730
+us at risk of freezing the Mac. then for
+
+403
+00:14:19,730 --> 00:14:22,320
+quality, the 125 billion parameter model
+
+404
+00:14:22,320 --> 00:14:24,430
+was a two bit build. Which might actually
+
+405
+00:14:24,430 --> 00:14:26,420
+cost us a little bit on quality. I ended
+
+406
+00:14:26,420 --> 00:14:28,560
+up measuring the speeds in this test, I
+
+407
+00:14:28,560 --> 00:14:30,400
+didn't measure how accurate it was or if
+
+408
+00:14:30,400 --> 00:14:32,170
+it lost any of the smartness. And in terms
+
+409
+00:14:32,170 --> 00:14:33,470
+of some common questions that you might
+
+410
+00:14:33,470 --> 00:14:35,670
+have now, do you need an expensive Mac to
+
+411
+00:14:35,670 --> 00:14:37,800
+run this? Well, no. everything that you've
+
+412
+00:14:37,800 --> 00:14:39,740
+seen in this video was run on a 16 gig Mac
+
+413
+00:14:39,740 --> 00:14:41,500
+mini. More memory does give you the
+
+414
+00:14:41,500 --> 00:14:43,200
+ability to increase speed because because
+
+415
+00:14:43,200 --> 00:14:45,300
+you can increase the size of the arena. we
+
+416
+00:14:45,300 --> 00:14:46,800
+were not actually limited because we were
+
+417
+00:14:46,800 --> 00:14:48,380
+able to run a super big model on this
+
+418
+00:14:48,380 --> 00:14:50,660
+small 16 gig device. would I recommend
+
+419
+00:14:50,660 --> 00:14:52,910
+Strata? yes, yeah, I would, because it's
+
+420
+00:14:52,910 --> 00:14:55,180
+actually faster across both of my tests.
+
+421
+00:14:55,180 --> 00:14:57,710
+On a small model, it was 1.7 times faster
+
+422
+00:14:57,710 --> 00:15:00,490
+writing each token, and 1.4 times faster
+
+423
+00:15:00,490 --> 00:15:02,940
+reading each token than LM Studio. And on
+
+424
+00:15:02,940 --> 00:15:05,300
+the 125 billion parameter model, LM Studio
+
+425
+00:15:05,300 --> 00:15:07,100
+wouldn't even load it in the first place.
+
+426
+00:15:07,100 --> 00:15:08,670
+while strata did load it and it ran at
+
+427
+00:15:08,670 --> 00:15:10,850
+11.5 tokens per second. Now, the only
+
+428
+00:15:10,850 --> 00:15:12,270
+thing that I would watch out for is what
+
+429
+00:15:12,270 --> 00:15:14,860
+is the impact long-term on the SSD. to be
+
+430
+00:15:14,860 --> 00:15:16,680
+honest with you, if all you can afford, or
+
+431
+00:15:16,680 --> 00:15:18,260
+all you have lying around is like a small
+
+432
+00:15:18,260 --> 00:15:20,450
+16 gig device, Strata is definitely worth
+
+433
+00:15:20,450 --> 00:15:22,510
+trying out because really for local AI
+
+434
+00:15:22,510 --> 00:15:24,210
+models, The bigger they are, the better
+
+435
+00:15:24,210 --> 00:15:25,790
+the experience is. so if you wanted to
+
+436
+00:15:25,790 --> 00:15:27,130
+just dip your toes for a little bit, you
+
+437
+00:15:27,130 --> 00:15:28,590
+can get the exact same model that I used
+
+438
+00:15:28,590 --> 00:15:30,410
+in this test. And you will be really blown
+
+439
+00:15:30,410 --> 00:15:32,170
+away by the difference between running a
+
+440
+00:15:32,170 --> 00:15:34,070
+super small model and super big model
+
+441
+00:15:34,070 --> 00:15:35,700
+directly on your own computer. Now,
+
+442
+00:15:35,700 --> 00:15:37,580
+everything I used in this video is in a
+
+443
+00:15:37,580 --> 00:15:39,080
+GitHub repo and I'm gonna leave it in the
+
+444
+00:15:39,080 --> 00:15:40,760
+first comment below. It's gonna include
+
+445
+00:15:40,760 --> 00:15:42,960
+the setup guide or the settings, the arena
+
+446
+00:15:42,960 --> 00:15:44,720
+script that I used. They can actually just
+
+447
+00:15:44,720 --> 00:15:46,300
+paste into your terminal and adjust the
+
+448
+00:15:46,300 --> 00:15:48,340
+settings all of my speed tests, pretty
+
+449
+00:15:48,340 --> 00:15:49,860
+much everything that I use to make this
+
+450
+00:15:49,860 --> 00:15:51,480
+video. this means you can point your own
+
+451
+00:15:51,480 --> 00:15:53,100
+agent at it, like your Claude or your
+
+452
+00:15:53,100 --> 00:15:54,760
+Codex, even a local model that you have
+
+453
+00:15:54,760 --> 00:15:55,930
+running at home. And then you can
+
+454
+00:15:55,930 --> 00:15:57,840
+duplicate this entire setup. if you do end
+
+455
+00:15:57,840 --> 00:15:59,420
+up trying Strata out, I'd like to know in
+
+456
+00:15:59,420 --> 00:16:01,460
+the comments below how big your Mac is. So
+
+457
+00:16:01,460 --> 00:16:03,350
+how much memory you have how many tokens
+
+458
+00:16:03,350 --> 00:16:04,960
+per second you got. Alright guys. Thank
+
+459
+00:16:04,960 --> 00:16:06,440
+you very much for watching this video. If
+
+460
+00:16:06,440 --> 00:16:07,880
+you've watched this far, I'd appreciate if
+
+461
+00:16:07,880 --> 00:16:09,370
+you could like and subscribe and I'll see
+
+462
+00:16:09,370 --> 00:16:10,100
+you in the next one.

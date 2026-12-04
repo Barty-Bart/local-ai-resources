@@ -1,0 +1,225 @@
+Would you believe me if I told you that you can run a 66 gig, 125 billion parameter AI model on a 16 gig Mac mini?
+And that you can run it as fast as if that model was only 10 gigs in size.
+Now, normally to run really big models like this, you'd either have to get yourself another Mac mini so that your total memory was bigger, you'd have to go for something like a Mac studio, but both of these options are actually really expensive.
+So in this video, I'm going to show you a new method of how you can run really big models on really small devices.
+And, hey, can get decent speeds out of them as well.
+All right, let's get into it.
+So, up until now, the main way to run local AI on a Mac was by using an app, something like LM Studio or Ollama.
+would download a model in one of two formats, GGUF or MLX, GGUF models run on an engine called llama.cpp and MLX models run on Apple's own MLX framework.
+LM Studio can actually run both of these and on an M series chip, like an M1 or later, MLX is usually a little bit faster.
+but both of these engines have a hard limit.
+The whole model has to fit inside your Mac's unified memory.
+And on a 16 gig Mac, you don't actually get access to all 16 gigs.
+Things like your Mac operating system, your browser and.
+Any other actions you're taking in different apps all have to take a share.
+by default, a 16 gig Mac only lets the GPU use around 12 gigabytes.
+And those 12 gigabytes have to hold two things, the model's weights and the context, which is the memory for your conversation.
+on a small Mac, the space for a model is already pretty small.
+thankfully, recently a new engine came out called Strata.
+runs the same GGUF models that you already know, and it gives you two massive upgrades.
+First, it runs the models that fit inside your memory faster than LM Studio does, And second, it can run models that are far bigger than your memory by using a technique called SSD streaming.
+This means that Strata reads part of the model from your memory and then reads the rest straight off your SSD while it writes.
+Now, streaming a model that big is normally pretty slow, but I found a way to make it run about as fast as a small model that fits entirely in your memory.
+So make sure you stick around to the end of the video and I'll show you how to do that.
+To get started, go to Strata's GitHub page, which I'm going to link below in the first comment, and download the DMG package for Mac.
+is free and open source, so all you need to do is just download it, install it, and then open it up.
+Just note that you will need an Apple Silicon Mac, so like an M1 or newer.
+when you open up Strata for the first time, you'll see that it's a chat app, a lot like LM Studio, with the engine running underneath.
+You can download your models right inside Strata and then start chatting with them.
+the interface should feel pretty familiar because it's very similar to a lot of AI tools.
+And speaking of chatting with models, let's go down to the models tab.
+Now, this is the first thing that we need to know.
+Strata doesn't actually run every AI model.
+On a Mac, it supports exactly three, Qwen 3.8 Flash Next from Alibaba, Hy4 Flash from Tencent, and Inkling 2 Mini from Thinking Machines.
+If your favorite model isn't one of these, right now, Strata will not accept it.
+And interestingly, all three of these models have one thing in common.
+They're all mixture of experts models or MoE for short.
+to explain the difference a little bit in a normal model, a dense model, every parameter is used to calculate every single token.
+So a 26 billion parameter dense model.
+Does 26 billion parameters worth of work everywhere that it writes.
+on the other hand, a mixture of experts model is split into lots of smaller blocks called experts.
+And for each token, a small router just picks a few experts to use, and then the rest to idle.
+Inkling 2 Mini, for example, has 26 billion parameters.
+only about three and a half billion are active on each token.
+Hy4 Flash has 220 billion with only about 12 billion active.
+this means that you get the knowledge of a really big model with the speed of a much smaller model.
+keep that in mind, the fact that these are all MoEs, Because this is the reason why my speedup trick at the very end of the video actually works.
+And next to the model name, you can pick the version.
+one that I use for my Mac mini test is Qwen 3.8 Flash Next, the Q2 underscore zero build.
+125 billion parameters, squeezed down to about two bits per weight, results in a 66.4 gigabyte download across two files.
+Now, before you download 66 gigabytes, just run the plan check.
+you're in the terminal, it's just strata launch dash dash plan, then the model name.
+It downloads nothing onto your device, but it just tells you if the model is going to fit.
+And for example, on my Mac mini, said that no size of this model fits into the 16 gigs of memory.
+So the experts would have to be read from the SSD that it may actually be a little bit slower.
+the good thing is that it didn't refuse to load the model.
+Now you are going to need about 68 gigabytes free on your Mac's internal SSD, which includes the 66.4 gigabyte model Plus about one and a half gigabytes that Strata builds the very first time.
+you won't actually be able to use an external hard drive here, because Strata only streams from the internal SSD.
+Next, you can pick your settings, like the context length, It's 8K by default, and then you can click load model.
+And when it's loaded, you can chat with it straight away.
+my first test, I wanted to benchmark the speeds if the model fit entirely into the unified memory.
+So, I used the exact same file in both apps, LM Studio and Strata, I used Inkling 2 Mini, and I had Unsloth's UD-Q2_K_XL build.
+Which is 9.14 gigabytes.
+So again, I use the 16 gig Mac mini.
+I had the same questions, the same 8k token context window, I only opened up and tested one app at a time.
+ended up measuring two different speeds here.
+measured decode, which is how fast the model writes in tokens per second.
+And I measured pre-fill, which is how fast the model reads your prompt before it starts writing.
+On a short question, you barely notice pre-fill.
+But if you upload a long document, this is where most of the wait time comes from.
+In LM Studio on llama.cpp Inkling 2 Mini used 8.5 gigabytes of memory.
+It decoded at 11.8 tokens per second.
+And on a 6.3 thousand token document, prefilled at 187 tokens a second, so I waited roughly around 33.7 seconds, for the first word.
+I loaded the same model in Strata, And it actually crashed on every single request.
+The error was insufficient memory.
+And this is actually pretty interesting.
+Here's why.
+When Strata loads a model, it converts it into its own format for the Apple GPU.
+So that 9.14 gigabyte file became 11 an 11.8 gigabyte block in memory And the GPU's default limit on a 16 gig Mac mini, like we mentioned earlier in the video is around 12 gigabytes.
+So it actually filled the entire allowance with just the model weights themselves.
+And then I ran out of room for the very first token.
+this was actually my first learning.
+So it was the same model that we used, Strata needed more memory to run it than LM Studio did.
+So the outcome of this is that on a small Mac that actually limits what kind of models you can use.
+Now, there is one fix here.
+You can use a terminal command to raise the GPU limit from 12 gigabytes to 14.
+I'm going to list that on a screen right now.
+this basically means that you're reserving a little bit more memory.
+for your GPU.
+you do end up running this command in your terminal on your Mac, it's actually going to reset when you restart your Mac, so don't worry about it, nothing is permanent.
+Now, after we did this, Strata actually loaded the model.
+With the full 8K context roughly around 13 gigabytes in total.
+And here are the results.
+So again, it was the same file, same questions.
+remember that for decode in LM Studio, we had 11.8 tokens per second, but on Strata, we had 20.8, Which is 1.7 times faster.
+And on a longer output, we had 11.7 in LM Studio versus 19.9 in Strata.
+Pre-fill in LM Studio, we had 187 tokens a second.
+And in Strata we had 269, which is 1.4 times faster.
+the first word on that 6,300 token document came after 23.4 seconds instead of 33.7.
+put it into real terms, a 300 word answer is roughly around 400 tokens.
+LM Studio writes that in about 34 seconds, but Strata writes it in about 19.
+Now, LM Studio did win one thing here.
+On a short question, its first word came out in about half a second.
+Strata took roughly 1.4 seconds.
+for this setup where we're trying to get the model to fit entirely within the unified memory, is the real cost on that 16 gig setup.
+While Strata was running, the Mac had 2 % of its memory free, and it had pushed 5.2 gigabytes out to swap on the SSD.
+it's faster, but it actually consumes almost the entire machine.
+So when you're trying to fit the entire model into unified memory, using Strata, make sure you close all your other apps.
+And now for the big test.
+So this is where I use Qwen 3.8 Flash next.
+Q2 underscore zero, which is the 125 billion parameter 66.4 gigabyte model.
+is about four times of the entire Mac Mini's memory.
+for my first test, I tried to load it up inside LM Studio, and it actually refused to load, which is not a surprise.
+said the model needs about 65.3 gigabytes of memory.
+And that loading it would likely freeze the system.
+then I tried Strata on the same Mac and using its default settings.
+So 12 gigabytes of memory it loaded in 46 seconds and it actually ran.
+decoded at five tokens a second on a short question and 5.4 on a longer output.
+At five tokens a second, a 300 word answer takes about 80 seconds.
+Pre-fill on that setup was 104 tokens a second, So a 3,500 token document took about 34 seconds before the first word was shown.
+Now, as you might be thinking that is slow and I totally agree.
+And I actually think it's a little bit too slow to actually work with.
+So I tried to dig into why it was.
+now this is my call out to earlier in a video.
+Remember how I mentioned that this is an MoE mixture of experts model.
+Where for each token, only a few of the experts do the work.
+Now, I ended up finding out that Strata keeps the parts of the model that run on every token in the memory.
+And it gives the experts their own space inside your unified memory, which it calls the arena.
+this means that any expert that is inside the arena is read from memory, which is super fast, and any expert that isn't inside the arena is read off the SSD, which is much slower.
+On the 16 gig Mac, Strata set the arena to just 0.8 gigabytes.
+keeps about seven gigabytes free for the Mac operating system on purpose.
+the always use parts take most of the rest.
+this meant that almost every expert came off the SSD.
+And at that setting, it was reading about 0.7 gigabytes from the SSD for every single token.
+SSD was running flat out at about 3 gigabytes a second.
+And that was the speed limit.
+I thought, what if I can make the arena bigger and keep more experts inside the memory?
+Now there's no button for that inside the actual app itself, there is a setting inside Strata's configuration file.
+I've actually put a small script that you can find on a GitHub repo.
+which is gonna hold all the resources for this video.
+I'm gonna keep that in the first comment below.
+after I ran that setting, this is what happened.
+again, we had the same model and the same Mac mini.
+When the arena was set to 0.8 gigabytes, we had five tokens a second on a question and five then 5.4 on a bigger output.
+when I bumped up the arena to 4GB, we had 8.2 and 9.3.
+when I bumped the arena up to six gigabytes, we had 9.8 and 11.5.
+And the SSD reads dropped from 0.7 gigabytes per token to about 0.25.
+So we actually got a fantastic result here.
+at six gigabytes, the 125 billion parameter model writes at about 11.5 tokens per second.
+remember the Inkling 2 Mini model in the LM Studio test.
+That wrote at 11.8 tokens per second.
+in my opinion, that's a like for like speed, but by using an unlike for unlike model.
+that 300 word answer went from about 80 seconds to 35.
+Now I stopped at six gigabytes on purpose because at that point the Mac had 25 % of its memory free pushing it further on the 16 gig device actually risks freezing the entire machine.
+this is also why having more memory helps.
+a 24 gig or a 32 gig Mac, you can give the arena far more room without forcing anything.
+Strata's developer measured about 14 tokens a second on a 32 gig M4 Mac mini.
+Now, again, this is probably using Strata's default settings and they could have pushed a little bit further.
+if you do have a slightly bigger Mac mini and you end up testing this out, I'd love to know your speeds in the comment below.
+Now, the next question that I had was whether you could use this outside of Strata's own chat.
+And the answer is that, yes, you can.
+If we go back into Strata and we go to the left-hand sidebar, we click on more and then serving, we can actually see that Strata runs a local server just like LM Studio does.
+This gives us an API address, which is a HTTP local host port.
+it speaks the same API format as OpenAI.
+this is actually the most default format for communicating with AI APIs.
+So any tool that lets you set up an OpenAI-compatible base URL.
+can actually use your Strata AI model.
+example, you can point a Hermes agent at that address and it can run on that 125 billion parameter model locally on your 16 gig Mac mini.
+maybe one of your questions now is 11 tokens per second actually usable?
+Well, in my opinion, 30 to 40 tokens a second is the minimum for real-time work.
+We're actually chatting back and forth and waiting on every answer.
+Cloud models usually run at a hundred plus tokens per second or more.
+at five to 11 tokens per second, this is not a chat replacement.
+But to be honest with you, even five tokens a second is fine for jobs that you want to leave running overnight.
+this is where having a Mac Mini is actually really good because Cause you can just leave it sitting there working 24 seven.
+But then the next question is, if it's reading the model of the SSD all night, does that actually wear down the drive?
+well, I ended up checking my SSD's own counters during every test the default arena, in about four minutes, Strata read 699 gigabytes and wrote just 155 megabytes.
+gigabyte arena, it read 240 gigabytes.
+And wrote 101 megabytes.
+this is important because SSDs tend to wear out more from writing and less so from reading.
+a drive's lifespan is actually rated in terabytes written.
+So Strata's streaming is almost entirely the kind of work that doesn't count against it.
+really the only big write that we do here is when we get the 66 gig model and we write it to the SSD at the very start of this process.
+now in saying this, there are two open questions that I haven't fully tested.
+first, I haven't actually tested what a full year of 24-7 reading to the drive.
+then second, how much of this actually slows down everything else that the SSD uses.
+Like, for example, if you have an agent trying to work with files on your.
+desktop the same time that Strata is doing the SSD streaming.
+you have a Mac and you end up testing either of those, I'd love to know about your experience in the comments below.
+all right, and for this last part of the video, I want to go over some limits that I found and then answer some other questions that you might be asking.
+So in terms of limits, I found four.
+first limit is that on a Mac, it only runs these three models right now, maybe that'll change in the future and we can get some more models later on.
+Two, it's still pretty new.
+Strata first came out in September and it's had more than 70 releases since then.
+if you use Strata, make sure that you update regularly.
+I did all my tests in this video on version 0.2.23.
+limit is memory.
+a 16 gig device, the small model that actually ran in LM Studio, actually run inside Strata.
+So we had to raise the GPU limit, which actually puts us at risk of freezing the Mac.
+then for quality, the 125 billion parameter model was a two bit build.
+Which might actually cost us a little bit on quality.
+I ended up measuring the speeds in this test, I didn't measure how accurate it was or if it lost any of the smartness.
+And in terms of some common questions that you might have now, do you need an expensive Mac to run this?
+Well, no.
+everything that you've seen in this video was run on a 16 gig Mac mini.
+More memory does give you the ability to increase speed because because you can increase the size of the arena.
+we were not actually limited because we were able to run a super big model on this small 16 gig device.
+would I recommend Strata?
+yes, yeah, I would, because it's actually faster across both of my tests.
+On a small model, it was 1.7 times faster writing each token, and 1.4 times faster reading each token than LM Studio.
+And on the 125 billion parameter model, LM Studio wouldn't even load it in the first place.
+while strata did load it and it ran at 11.5 tokens per second.
+Now, the only thing that I would watch out for is what is the impact long-term on the SSD.
+to be honest with you, if all you can afford, or all you have lying around is like a small 16 gig device, Strata is definitely worth trying out because really for local AI models, The bigger they are, the better the experience is.
+so if you wanted to just dip your toes for a little bit, you can get the exact same model that I used in this test.
+And you will be really blown away by the difference between running a super small model and super big model directly on your own computer.
+Now, everything I used in this video is in a GitHub repo and I'm gonna leave it in the first comment below.
+It's gonna include the setup guide or the settings, the arena script that I used.
+They can actually just paste into your terminal and adjust the settings all of my speed tests, pretty much everything that I use to make this video.
+this means you can point your own agent at it, like your Claude or your Codex, even a local model that you have running at home.
+And then you can duplicate this entire setup.
+if you do end up trying Strata out, I'd like to know in the comments below how big your Mac is.
+So how much memory you have how many tokens per second you got.
+Alright guys.
+Thank you very much for watching this video.
+If you've watched this far, I'd appreciate if you could like and subscribe and I'll see you in the next one.

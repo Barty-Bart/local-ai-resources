@@ -4,7 +4,7 @@ Newest first. Each folder has the video link, chapters and every link mentioned;
 
 | Date | Video | What's inside |
 |---|---|---|
-| 2026-12-03 | [I Ran a 125B AI Model on My 16GB Mac Mini (Strata Tested)](2026-12-03-strata-16gb-mac-mini/) | Setup guide, sources, configs, tests |
+| 2026-12-05 | <a href="2026-12-03-strata-16gb-mac-mini/"><img src="2026-12-03-strata-16gb-mac-mini/thumbnail.jpg" width="320"></a><br>[I Ran a 125B AI Model on My 16GB Mac Mini (Strata Tested)](2026-12-03-strata-16gb-mac-mini/) | Full: transcript, sources, configs, tests |
 | 2026-11-30 | <a href="2026-11-30-lm-studio-full-course/"><img src="2026-11-30-lm-studio-full-course/thumbnail.jpg" width="320"></a><br>[LM Studio Explained: The Beginner Course (Full Course)](2026-11-30-lm-studio-full-course/) | Full: transcript, sources, configs, tests |
 | 2026-11-23 | <a href="2026-11-23-glm-5-4-loop-transformers/"><img src="2026-11-23-glm-5-4-loop-transformers/thumbnail.jpg" width="320"></a><br>[Loop Transformers Are Here: GLM-5.4 Explained](2026-11-23-glm-5-4-loop-transformers/) | Links + chapters |
 | 2026-11-21 | <a href="2026-11-21-local-ai-image-generation-beginner-course/"><img src="2026-11-21-local-ai-image-generation-beginner-course/thumbnail.jpg" width="320"></a><br>[Full Beginner Course: Local AI Image Generation Explained (Master It In 15 Minutes)](2026-11-21-local-ai-image-generation-beginner-course/) | Links + chapters |
