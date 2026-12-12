@@ -4,6 +4,7 @@ Newest first. Each folder has the video link, chapters and every link mentioned;
 
 | Date | Video | What's inside |
 |---|---|---|
+| 2026-12-12 | <a href="2026-12-12-local-ai-engines-explained/"><img src="2026-12-12-local-ai-engines-explained/thumbnail.jpg" width="320"></a><br>[llama.cpp vs Strata vs MLX: Pick the Right Local AI Engine](2026-12-12-local-ai-engines-explained/) | Engine guide, tests, transcript, sources and corrections |
 | 2026-12-05 | <a href="2026-12-03-strata-16gb-mac-mini/"><img src="2026-12-03-strata-16gb-mac-mini/thumbnail.jpg" width="320"></a><br>[I Ran a 125B AI Model on My 16GB Mac Mini (Strata Tested)](2026-12-03-strata-16gb-mac-mini/) | Full: transcript, sources, configs, tests |
 | 2026-11-30 | <a href="2026-11-30-lm-studio-full-course/"><img src="2026-11-30-lm-studio-full-course/thumbnail.jpg" width="320"></a><br>[LM Studio Explained: The Beginner Course (Full Course)](2026-11-30-lm-studio-full-course/) | Full: transcript, sources, configs, tests |
 | 2026-11-23 | <a href="2026-11-23-glm-5-4-loop-transformers/"><img src="2026-11-23-glm-5-4-loop-transformers/thumbnail.jpg" width="320"></a><br>[Loop Transformers Are Here: GLM-5.4 Explained](2026-11-23-glm-5-4-loop-transformers/) | Links + chapters |

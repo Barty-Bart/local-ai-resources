@@ -1,0 +1,109 @@
+Most people assume that if you want local AI to run faster, you either have to pull out your graphics card or you've got to buy a bigger computer. But this orange piece is the part that you can actually change without spending a single dollar on new hardware. This is your local AI engine. Look at what happened on my Mac Studio when I ran the exact same model file on two different engines.
+
+The wait before the first word showed up dropped from about 39 seconds down to about 16, and the writing speed jumped from about 26 tokens per second up to 47. Apps like LM Studio and Ollama are mostly the dashboard that you open up to chat with your model, but it's the engine underneath that actually does the work.
+
+And right now, there are six popular engines worth knowing because each one solves a completely different problem.
+
+So let's put all six on a table up front. You've got llama.cpp, Strata, Basalt, MLX, Splash, and oMLX, plus two big server options on NVIDIA called vLLM and SGLang. And just so we're clear on apps, LM Studio and Ollama are the front ends most people open to talk to a model, and they're starting to blur together as well. Ollama now even routes through Apple's MLX on Mac alongside llama.cpp.
+
+But not every engine plugs into them. A few of these ship as their own app or run as a local server.
+
+So why can't we just have one engine that runs everything? Because different computers move memory around in completely different ways. An NVIDIA card runs through CUDA, an AMD card uses its own graphics stack, an Apple Silicon Mac shares one pool of unified memory, and a regular laptop with no graphics card falls back to CPU RAM.
+
+Any single engine trying to please every chip always ends up compromising somewhere.
+
+Now, the interesting part is that one single computer can actually run multiple different engines. If you want a model to write faster, you pick one engine. If you want to squeeze a giant model into a small machine, you pick another. So instead of hunting for one magic leaderboard, the easiest way to understand all six is by the exact wall each one gets you past.
+
+Almost everyone starts in the same place. You download a GGUF model file, and you just want it to open up and run on the computer sitting right in front of you. That's what llama.cpp is built for. It's free, open source, and it runs GGUF files across Windows, Linux, and Mac. On a Windows or Linux PC, it runs on NVIDIA through CUDA. On AMD, it runs through AMD's backends.
+
+And if you don't have a graphics card at all, it can still run on your regular CPU. On an Apple Silicon Mac, it runs through the Metal. It's basically the engine that covers more home computers than anything else. And the clever trick it does shows up when a model is slightly too big for your graphics card. Picture a workbench with a storage shelf sitting right behind you.
+
+Your graphics card memory, your VRAM, is that fast workbench right underneath your hands. Your regular system RAM is the bigger shelf sitting right behind you. When a GGUF file won't fit completely on the workbench, llama.cpp keeps part of the model on your graphics card and spills the rest over into system RAM.
+
+Walking back to that shelf slows things down, sure, but a slightly slower reply beats watching the model crash the second that you hit load. And that's why llama.cpp is still the safe default almost everywhere.
+
+Now, spilling into system RAM only gets you so far.
+
+The moment a model is bigger than all the memory on your computer combined, a normal app just refuses to load it. And that's the wall that Strata gets around.
+
+To see how it works, picture two different libraries. A normal dense model is like a librarian pulling every single book off of every single shelf just to write one word. A mixture of experts model is sorted into specialist folders instead. For each word that it writes, the model only opens up a few of those folders while the rest stay closed. Strata takes advantage of that with SSD streaming.
+
+Instead of forcing the whole model into RAM all at once, it keeps the core pieces in memory and only streams the active experts straight off your internal SSD. That's how I got a 125-billion-parameter model answering on a 16 gig Mac mini in an earlier video that I posted.
+
+And on a Windows gaming PC, it uses a three-tier split across your graphics card VRAM, your system RAM, and your SSD, so huge models can still run on regular 12 or 16 gig cards. And you aren't turning your SSD into RAM, you're just letting the engine grab the exact slices that it needs for the next word.
+
+One quick thing to know is that whenever you see a viral speed screenshot for engines like Strata, check whether the speed comes from lossless optimizations or shortcuts. Some aggressive defaults, like route tail skip on smaller GPUs, can quietly drop experts to push the token per second number higher, which can make answers dumber until you switch it off.
+
+Strata runs on Windows, Linux, and Mac, and it isn't only for models that overflow your memory either. On my Mac Studio with 512 gigs of memory, I ran the exact same Inkling-2-Mini GGUF file on llama.cpp and on Strata with its draft helper turned off. I ran each uncached prompt three times and took the middle result.
+
+On a long document of around 20,000 tokens, llama.cpp made me wait about 39 seconds before the first word appeared. Strata started answering in about 16 seconds. And on a short story, llama.cpp wrote at about 26 tokens per second, while Strata wrote at about 47. Notice that those are two different clocks. How fast the engine reads your prompt before answering and how fast it writes words out.
+
+The whole model fit comfortably in memory on that Mac Studio, so that wasn't SSD streaming. It just shows how much difference swapping the engine under the exact same file can make.
+
+So, Strata streams extra experts off of your SSD when you ran out of memory. But what if you're on a Windows or Linux PC with a top-end NVIDIA card and loads of regular system RAM? Reaching over into system RAM is way faster than reading off your SSD. That's where Basalt comes in. Basalt is an open-source engine built specifically for NVIDIA's Blackwell hardware on CUDA 13.
+
+Going back to that workbench and shelf picture, on a desktop Blackwell card like an RTX 5090 or 5060 Ti on Windows or Linux, Basalt parks extra mixture of experts weights in your system RAM instead of choking VRAM. It also runs on NVIDIA's DGX Spark and the RTX Spark, which uses integrated Blackwell graphics and unified memory. And a speed jump on Blackwell is wild.
+
+I actually ran this myself on my RTX Spark with Qwen4 35B. On a 6,500-token prompt, llama.cpp running a regular Q4 GGUF took about 3.5 seconds, just under 2,000 tokens per second. Strata brought that down to about 2.5 seconds, and Basalt running its native NVFP4 pack chewed through the exact same prompt in under one second. That's over 7,500 tokens per second, nearly 4 times faster than llama.cpp.
+
+And once it started writing, turning on Basalt's DFlash 2 drafter made another huge jump. It went from about 70 tokens per second up to 110 in normal chat and over 270 on structured output.
+
+On a full desktop RTX 5090, Basalt's published benchmarks push even further. They hit over 180 tokens per second in chat and over 350 on structured output, compared to about 39 on llama.cpp. One quick heads-up here is that if you go searching GitHub for Basalt, there's two completely unrelated projects called Basalt. The NVIDIA Blackwell engine is the repo by jesdga95.
+
+There's also a separate Mac project in Swift with the exact same name, so make sure you're looking at the right one. And since it's built strictly for Blackwell hardware, skip it on older RTX or AMD cards.
+
+Now, all that shuffling between VRAM and system RAM only happens because a normal PC keeps processor memory and graphics memory in two separate rooms. On an Apple Silicon Mac, that whole split disappears. The CPU and GPU sit around one shared table called unified memory, so nothing has to get copied back and forth across a cable.
+
+That's why Apple built MLX. Along with its text package called MLX LM, instead of adapting an engine built for PC graphics cards, MLX talks straight to Apple's shared memory. Then when you see an MLX version sitting next to a GGUF file on Hugging Face, it isn't the same file with a different label. It's actually been converted specifically for Apple's framework.
+
+Ollama's own Apple Silicon MLX tests hit over 130 tokens per second writing and over 1,800 tokens per second reading prompts on the Qwen 3.5 35B on M5 Macs. So on a Mac, when a model fits cleanly in memory and an MLX build exists, MLX is usually the cleanest daily baseline. If you already have a GGUF running happily in llama.cpp, you don't need to go re-download your whole library.
+
+If you're starting fresh on a Mac though, MLX is a great home base.
+
+Now, even when a model fits completely inside fast memory, standard engines still hit one annoying bottleneck. They only write one token at a time. For every tiny piece of text, the engine has to read through billions of weights, print one token, and then make that whole trip all over again. Picture a senior writer trying to finish a long email by typing every obvious word from scratch.
+
+Now, put a fast junior assistant right next to them. The junior quickly scribbles out the next handful of words ahead, and the senior writer checks the whole chunk in one glance. If the first four words are right and the fifth is off, they keep the good part and they fix the one word right there. That idea is called speculative decoding, and it's what Splash is built around.
+
+Splash is an open-source engine from Inco AI for Apple M3 Macs and newer running macOS 26.4 or later, and it ships its own desktop app as well. Under the hood, it pairs a big target model with a tiny matching drafter called DFlash 2. The drafter guesses a burst of tokens ahead, and the big model checks all them together in a single pass.
+
+You'll also see people mention multi-token prediction or MTP, and that's a close cousin rather than another name for DFlash 2. With MTP, the model itself is trained to predict several tokens ahead without needing a separate drafter.
+
+And Windows and Linux users aren't left out of it here either. llama.cpp, LM Studio, and Basalt already support native MTP on NVIDIA and AMD PCs too, so you don't need a Mac or Splash to get speculative speedups. Even better, because the full model checks every guess before printing it, this kind of speedup is lossless. Unlike expert skipping shortcuts, you get the exact same quality output, just faster.
+
+To see what that jump can look like, Inco AI published a benchmark on an M5 Pro with a 20-core GPU using the same 27-billion-parameter Qwen 3.8 GGUF file. On their numbers, llama.cpp wrote at about 16 tokens per second. Turning on native multi-token prediction in llama.cpp lifted that to about 27. And running that same model in Splash jumped to about 74 tokens per second.
+
+That's a huge jump, though guessing doesn't win on every kind of prompt.
+
+Back on my Mac Studio running Strata, I tested the exact same model with Strata's drafter, turned off, and then turned on. On that long 20,000-token document, turning the drafter on pushed speed up from about 40 tokens per second to about 52. Answers grounded in a document are pretty predictable, so the drafter guessed right most of the time.
+
+But on creative short story on the exact same machine, turning that exact same switch on actually slowed down writing from about 47 tokens to 44 tokens per second. Creative writing surprises the drafter, so it guesses wrong more often and it wastes time throwing those guesses away.
+
+So whenever you try Splash or any drafting switch on a Mac, test it on the actual prompts that you run every day instead of just trusting one viral chart.
+
+Now everything we've talked about so far assumes one person typing one prompt into one chat window, and that works fine for solo chatting. But things change fast the second that you point background agents, coding tools, or a shared office machine at your local box. Say you've got three coding agents hitting the same computer at once.
+
+One reading documents, one writing a function, and one summarizing a huge log file. On a single-user engine, those requests line up single file like a slow grocery checkout. Your tiny quick request gets stuck waiting behind the giant log summary. Serving engines fix that with continuous batching. Picture a chef cooking three orders on one wide grill instead of finishing one plate before touching the next pan.
+
+The moment a quick job finishes, the next one slides straight into its spot. It won't make solo chatting magically faster, it just stops parallel jobs from blocking each other.
+
+On Apple Silicon Macs, oMLX brings continuous batching to MLX models, plus tiered KV caching, and newer versions can even plug into Splash as an external engine, so you don't have to pick only one. If all three agents start with the same long project prompt, oMLX saves the work it already did on that opening so it doesn't have to reread the entire thing from scratch.
+
+And it can even keep that conversation cache on your SSD. In oMLX's published benchmarks on a cached 245,000-token prompt, that dropped the first word wait time from about 16 seconds down to under 3. And across eight simultaneous requests on an M5 Ultra, total output hit over 350 tokens per second. Just don't mix that up with Strata.
+
+Strata streams model weights off your SSD so a giant model can load, while oMLX caches repeated conversation history so agents stop redoing the old work. And if you're doing heavy, multi-agent, or multi-user serving on a Windows or Linux PC with NVIDIA cards, that's where vLLM and SGLang sit.
+
+Both are open-source and both keep NVIDIA GPUs busy across lots of simultaneous requests, instead of letting one heavy prompt stall the entire queue.
+
+Let's boil the whole thing down into two clean cheat sheets so that you can pause right here on screen. First, Windows and Linux PCs. If you want one reliable default that runs GGUF models on almost anything, start with llama.cpp. If you want to run a mixture of experts model bigger than your memory using SSD streaming, look at Strata.
+
+If you have NVIDIA Blackwell hardware like an RTX 5090 or a DGX Spark with plenty of system RAM, look at Basalt from jesdga95. And if you're serving multiple agents or teammates on NVIDIA cards at once, look at vLLM and SGLang.
+
+Now, switch over to Apple Silicon Macs. If you already have the GGUF file that you like, llama.cpp works great. If you want Apple's clean, native baseline for models that fit in memory, start with MLX through MLX LM. And if you're on an M3 Mac or newer and want faster writing on a supported model, try Splash.
+
+If you want to squeeze a giant mixture of experts model into a smaller Mac with SSD streaming, use Strata. And if your Mac runs all day behind multiple coding agents, go with oMLX.
+
+Now, you don't need to install all six of these, and you definitely don't need to chase every benchmark chart on your feed. One computer can run multiple engines. Start with a simple default for your machine and stay there until you actually hit a wall. The moment that your prompts feel slow, a model won't fit, or your agents start queuing up in a line, swap in the next engine built for that exact job.
+
+If you're already running local AI at home, drop a comment below with what machine you're running and which local AI engine you're using right now.
+
+And if you haven't done so already, please make sure that you like and subscribe. Thank you guys for watching this video, and I'll see you in the next one.
