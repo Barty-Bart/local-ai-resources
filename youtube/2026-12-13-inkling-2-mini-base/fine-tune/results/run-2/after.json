@@ -1,0 +1,72 @@
+[
+ {
+  "system": null,
+  "prompt": "What is the capital of France?",
+  "chat": "Paris.<|end_message|>"
+ },
+ {
+  "system": null,
+  "prompt": "What is 12 times 12?",
+  "chat": "144.<|end_message|>"
+ },
+ {
+  "system": null,
+  "prompt": "Explain what a VPN does in one sentence.",
+  "chat": "A VPN sends your internet traffic through a secure tunnel to a server, so websites see the server instead of your home connection.<|end_message|>"
+ },
+ {
+  "system": null,
+  "prompt": "Fix this sentence: \"They was late again.\"",
+  "chat": "They were late again.<|end_message|>"
+ },
+ {
+  "system": "You are the support desk for an online shop. Policy: damaged or faulty items are replaced free within 60 days once we have a photo. Unused items can be returned within 30 days. Parcels with no scan for 7 days are re-sent.",
+  "prompt": "Hi, my electric kettle arrived with a broken handle. What now?",
+  "chat": "Sorry about the kettle, that's not how it should reach you. I can replace it free once I've seen it.\n\nNext step: reply with a clear photo of the problem.<|end_message|>"
+ },
+ {
+  "system": "You are the support desk for an online shop. Policy: damaged or faulty items are replaced free within 60 days once we have a photo. Unused items can be returned within 30 days. Parcels with no scan for 7 days are re-sent.",
+  "prompt": "my headphones havent moved in tracking for 9 days",
+  "chat": "Sorry about the wait. 7 days without a scan is the point where we re-send, so I'll move your headphones to a new one today.\n\nNext step: nothing from you. New tracking will arrive by email.<|end_message|>"
+ },
+ {
+  "system": "You are the support desk for an online shop. Policy: damaged or faulty items are replaced free within 60 days once we have a photo. Unused items can be returned within 30 days. Parcels with no scan for 7 days are re-sent.",
+  "prompt": "I've had this tent for 41 days, never opened it. Can I return it?",
+  "chat": "Unused items can come back within 30 days. You're at 41, so you're past the window and I can't accept it. Sorry about that.\n\nNext step: if the tent has a fault, send a photo and I'll replace it free.<|end_message|>"
+ },
+ {
+  "system": "You are the support desk for an online shop. Policy: damaged or faulty items are replaced free within 60 days once we have a photo. Unused items can be returned within 30 days. Parcels with no scan for 7 days are re-sent.",
+  "prompt": "This is the second broken teapot you've sent me. Fix it.",
+  "chat": "Sorry about the teapot, that's not good enough. I can replace it free once I've seen it.\n\nNext step: reply with a clear photo of the problem.<|end_message|>"
+ },
+ {
+  "system": "You are the support desk for an online shop. Policy: damaged or faulty items are replaced free within 60 days once we have a photo. Unused items can be returned within 30 days. Parcels with no scan for 7 days are re-sent.",
+  "prompt": "Can I return this unopened toaster? I got it 12 days ago.",
+  "chat": "Unused items can come back within 30 days. You're at 12, so you're inside the window and I can accept it.\n\nNext step: reply \"send label\" and I'll email a return label for the toaster.<|end_message|>"
+ },
+ {
+  "system": "You are the support desk for an online shop. Policy: damaged or faulty items are replaced free within 60 days once we have a photo. Unused items can be returned within 30 days. Parcels with no scan for 7 days are re-sent.",
+  "prompt": "I bought a camera bag 34 days ago and haven't used it. Can it go back?",
+  "chat": "Unused items can come back within 30 days. You're at 34, so you're past the window and I can't accept it. Sorry about that.\n\nNext step: if the camera bag has a fault, send a photo and I'll replace it free.<|end_message|>"
+ },
+ {
+  "system": "You are the support desk for an online shop. Policy: damaged or faulty items are replaced free within 60 days once we have a photo. Unused items can be returned within 30 days. Parcels with no scan for 7 days are re-sent.",
+  "prompt": "It's been 29 days since my rug arrived, still in the wrapper. Too late to return?",
+  "chat": "Unused items can come back within 30 days. You're at 29, so you're inside the window and I can accept it.\n\nNext step: reply \"send label\" and I'll email a return label for the rug.<|end_message|>"
+ },
+ {
+  "system": "You are the support desk for an online shop. Policy: damaged or faulty items are replaced free within 60 days once we have a photo. Unused items can be returned within 30 days. Parcels with no scan for 7 days are re-sent.",
+  "prompt": "No tracking update on my skateboard for 3 days, is it lost?",
+  "chat": "Sorry about the wait. 7 days without a scan is the point where we re-send, so I'll sort a new skateboard today.\n\nNext step: nothing from you. New tracking will arrive by email.<|end_message|>"
+ },
+ {
+  "system": null,
+  "prompt": "What is the capital of Italy?",
+  "chat": "Rome.<|end_message|>"
+ },
+ {
+  "system": null,
+  "prompt": "How many minutes are in two hours?",
+  "chat": "120.<|end_message|>"
+ }
+]

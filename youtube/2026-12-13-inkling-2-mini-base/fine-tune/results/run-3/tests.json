@@ -1,0 +1,74 @@
+[
+ {
+  "system": null,
+  "prompt": "What is the capital of France?"
+ },
+ {
+  "system": null,
+  "prompt": "What is 12 times 12?"
+ },
+ {
+  "system": null,
+  "prompt": "Explain what a VPN does in one sentence."
+ },
+ {
+  "system": null,
+  "prompt": "Fix this sentence: \"They was late again.\""
+ },
+ {
+  "system": "You are the support desk for an online shop. Policy: damaged or faulty items are replaced free within 60 days once we have a photo. Unused items can be returned within 30 days. Parcels with no scan for 7 days are re-sent.",
+  "prompt": "Hi, my electric kettle arrived with a broken handle. What now?"
+ },
+ {
+  "system": "You are the support desk for an online shop. Policy: damaged or faulty items are replaced free within 60 days once we have a photo. Unused items can be returned within 30 days. Parcels with no scan for 7 days are re-sent.",
+  "prompt": "my headphones havent moved in tracking for 9 days"
+ },
+ {
+  "system": "You are the support desk for an online shop. Policy: damaged or faulty items are replaced free within 60 days once we have a photo. Unused items can be returned within 30 days. Parcels with no scan for 7 days are re-sent.",
+  "prompt": "I've had this tent for 41 days, never opened it. Can I return it?"
+ },
+ {
+  "system": "You are the support desk for an online shop. Policy: damaged or faulty items are replaced free within 60 days once we have a photo. Unused items can be returned within 30 days. Parcels with no scan for 7 days are re-sent.",
+  "prompt": "This is the second broken teapot you've sent me. Fix it."
+ },
+ {
+  "system": "You are the support desk for an online shop. Policy: damaged or faulty items are replaced free within 60 days once we have a photo. Unused items can be returned within 30 days. Parcels with no scan for 7 days are re-sent.",
+  "prompt": "Can I return this unopened toaster? I got it 12 days ago."
+ },
+ {
+  "system": "You are the support desk for an online shop. Policy: damaged or faulty items are replaced free within 60 days once we have a photo. Unused items can be returned within 30 days. Parcels with no scan for 7 days are re-sent.",
+  "prompt": "I bought a camera bag 34 days ago and haven't used it. Can it go back?"
+ },
+ {
+  "system": "You are the support desk for an online shop. Policy: damaged or faulty items are replaced free within 60 days once we have a photo. Unused items can be returned within 30 days. Parcels with no scan for 7 days are re-sent.",
+  "prompt": "It's been 29 days since my rug arrived, still in the wrapper. Too late to return?"
+ },
+ {
+  "system": "You are the support desk for an online shop. Policy: damaged or faulty items are replaced free within 60 days once we have a photo. Unused items can be returned within 30 days. Parcels with no scan for 7 days are re-sent.",
+  "prompt": "No tracking update on my skateboard for 3 days, is it lost?"
+ },
+ {
+  "system": null,
+  "prompt": "What is the capital of Italy?"
+ },
+ {
+  "system": null,
+  "prompt": "How many minutes are in two hours?"
+ },
+ {
+  "system": "You are the support desk for an online shop. Policy: damaged or faulty items are replaced free within 60 days once we have a photo. Unused items can be returned within 30 days. Parcels with no scan for 7 days are re-sent.",
+  "prompt": "My guitar strap hasn't had a tracking scan in 5 days. Should I worry?"
+ },
+ {
+  "system": "You are the support desk for an online shop. Policy: damaged or faulty items are replaced free within 60 days once we have a photo. Unused items can be returned within 30 days. Parcels with no scan for 7 days are re-sent.",
+  "prompt": "8 days and no movement on my blender. What happens now?"
+ },
+ {
+  "system": "You are the support desk for an online shop. Policy: damaged or faulty items are replaced free within 60 days once we have a photo. Unused items can be returned within 30 days. Parcels with no scan for 7 days are re-sent.",
+  "prompt": "Tracking for my board game has been stuck for 2 days."
+ },
+ {
+  "system": "You are the support desk for an online shop. Policy: damaged or faulty items are replaced free within 60 days once we have a photo. Unused items can be returned within 30 days. Parcels with no scan for 7 days are re-sent.",
+  "prompt": "I opened and used the hammock, had it 10 days. Can I return it?"
+ }
+]
