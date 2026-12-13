@@ -1,6 +1,8 @@
-# Inkling 2 Mini Base: I Fine-Tuned a Raw AI Model at Home
+# How to Train Your Own AI for Beginners (Inkling 2 Mini Base)
 
-▶️ **Watch the video:** coming soon on [my channel](https://www.youtube.com/@bartexplainslocalai)
+[![How to Train Your Own AI for Beginners (Inkling 2 Mini Base)](thumbnail.jpg)](https://www.youtube.com/watch?v=lSitAYbkvHk)
+
+▶️ **[Watch the video](https://www.youtube.com/watch?v=lSitAYbkvHk)** · 13 December 2026
 
 This video teaches you how to train an AI model, from the basic ideas to a real training run. It covers what a raw model is, what each kind of training does, when training is worth it, how to get your data ready, what hardware you need, and how to train at home or in the cloud.
 
