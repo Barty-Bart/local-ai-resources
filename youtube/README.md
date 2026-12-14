@@ -4,6 +4,7 @@ Newest first. Each folder has the video link, chapters and every link mentioned;
 
 | Date | Video | What's inside |
 |---|---|---|
+| 2026-12-14 | [10 GitHub projects to replace paid AI tools](2026-12-14-replace-ai-subscriptions/) | Project links, model recommendations and video test results |
 | 2026-12-13 | <a href="2026-12-13-inkling-2-mini-base/"><img src="2026-12-13-inkling-2-mini-base/thumbnail.jpg" width="320"></a><br>[How to Train Your Own AI for Beginners (Inkling 2 Mini Base)](2026-12-13-inkling-2-mini-base/) | Step-by-step fine-tuning guide, practice data, scripts, answers before and after |
 | 2026-12-12 | <a href="2026-12-12-local-ai-engines-explained/"><img src="2026-12-12-local-ai-engines-explained/thumbnail.jpg" width="320"></a><br>[llama.cpp vs Strata vs MLX: Pick the Right Local AI Engine](2026-12-12-local-ai-engines-explained/) | Engine guide, tests, transcript, sources and corrections |
 | 2026-12-05 | <a href="2026-12-03-strata-16gb-mac-mini/"><img src="2026-12-03-strata-16gb-mac-mini/thumbnail.jpg" width="320"></a><br>[I Ran a 125B AI Model on My 16GB Mac Mini (Strata Tested)](2026-12-03-strata-16gb-mac-mini/) | Full: transcript, sources, configs, tests |
