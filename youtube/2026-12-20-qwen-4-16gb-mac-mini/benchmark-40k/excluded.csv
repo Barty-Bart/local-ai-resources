@@ -1,0 +1,9 @@
+engine,file,run,reason
+Magnitude,7,magnitude-r2-equal8-f7,Request rejected due to overlapping reasoning options. Retried with one no-thinking option.
+AirMind,7,airmind-r2-equal8-f7,Only the first shard loaded. Retried with both GGUF shards.
+AirMind,7,airmind-r2-equal8-f7-retry1,"Excluded. The server trimmed 40,587 tokens to 39,930. It returned 15/24 and 3/3. Increased the window from 44,032 to 49,152 and kept the output allowance at 1,408."
+qwen4-metal,7,qmetal-r2-equal8-f7,The initial load exceeded the GPU cap before any request.
+qwen4-metal,7,qmetal-r2-equal8-f7-retry1,The split table file could not be opened independently. Reverted to the normal first shard with lazy loading.
+Basalt,7,basalt-r2-equal8-f7,HTTP 400 before generation. The advertised model ID contained the path. Retried with the short ID MLX-4bit on the same pinned model.
+Basalt,8,basalt-r2-equal8-f8,HTTP 400 before generation. The advertised model ID contained the path. Retried with the short ID MLX-4bit on the same pinned model.
+Basalt,9,basalt-r2-equal8-f9,HTTP 400 before generation. The advertised model ID contained the path. Retried with the short ID MLX-4bit on the same pinned model.
